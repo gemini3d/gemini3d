@@ -15,7 +15,7 @@ type(hdf5_file) :: hout
 integer :: ierr, myid
 
 ! integer, parameter :: npts1=34,npts2=144,npts3=96
-integer, parameter :: npts1=14, npts2=24, npts3=16
+integer, parameter :: npts1=48, npts2=144, npts3=144
 !! made smaller for unit tests
 
 integer, parameter :: lk=npts1*npts2*npts3

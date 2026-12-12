@@ -619,7 +619,7 @@ contains
     type(gemini_cfg), intent(in) :: cfg
     real(wp), dimension(:,:,:,:), pointer, intent(inout) :: fluidvars
     real(wp), dimension(:,:,:,:), pointer, intent(in) :: fluidauxvars
-    real(wp), dimension(:,:,:,:), pointer, intent(in) :: electrovars
+    real(wp), dimension(:,:,:,:), pointer, intent(inout) :: electrovars
     type(gemini_work), intent(inout) :: intvars
     class(curvmesh), intent(in) :: x
     real(wp), intent(in) :: t,dt
@@ -629,7 +629,7 @@ contains
     real(wp), dimension(:,:,:,:), pointer :: ns,vs1,vs2,vs3,Ts
     real(wp), dimension(:,:,:,:), pointer :: rhovs1,rhoes
     real(wp), dimension(:,:,:), pointer :: rhov2,rhov3,B1,B2,B3,v1,v2,v3,rhom
-    real(wp), dimension(:,:,:),pointer :: E1,E2,E3,J1,J2,J3,Phi
+    real(wp), dimension(:,:,:), pointer :: E1,E2,E3,J1,J2,J3,Phi
 
     ! bind pointers
     call fluidvar_pointers(fluidvars,ns,vs1,vs2,vs3,Ts)
@@ -639,7 +639,8 @@ contains
     ! E&M solves
     call electrodynamics(get_it(),t,dt,intvars%atmos%nn,intvars%atmos%vn2, &
                            intvars%atmos%vn3,intvars%atmos%Tn, &
-                           cfg,ns,Ts,vs1,B1,vs2,vs3,x,intvars%efield,E1,E2,E3,J1,J2,J3, &
+                           cfg,ns,Ts,vs1,B1,vs2,vs3,x,intvars%efield, &
+                           E1,E2,E3,J1,J2,J3,Phi, &
                            intvars%Phiall,intvars%flagdirich, &
                            intvars%Vminx1,intvars%Vmaxx1,intvars%Vminx2,intvars%Vmaxx2, &
                            intvars%Vminx3,intvars%Vmaxx3,intvars%Vminx1slab,intvars%Vmaxx1slab, &

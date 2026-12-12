@@ -152,7 +152,7 @@ type gemini_work
   type(neutraldataBG), pointer :: atmosbackground=>null()   ! background file file input
 
   !> user output data
-  integer :: lparms=10   ! number of 3D arrays to be output to hdf5 files
+  integer :: lparms=1   ! number of 3D arrays to be output to hdf5 files
   real(wp), dimension(:,:,:,:), pointer :: user_output=>null()     ! pointer to user output data
   !> photoionization production rates
   !real(wp), dimension(:,:,:,:), pointer :: production_rate =>null()
@@ -504,23 +504,25 @@ contains
 !    intvars%user_output(1:lx1,1:lx2,1:lx3,3)=intvars%momentneut(i1start:i1end,i2start:i2end,i3start:i3end,2)
 !    intvars%user_output(1:lx1,1:lx2,1:lx3,4)=intvars%momentneut(i1start:i1end,i2start:i2end,i3start:i3end,3)
 
-    i1start=1
-    i1end=lx1
-    i2start=1
-    i2end=lx2
-    i3start=1
-    i3end=lx3
-
-    intvars%user_output(1:lx1,1:lx2,1:lx3,1)=intvars%sig0(i1start:i1end,i2start:i2end,i3start:i3end)
-    intvars%user_output(1:lx1,1:lx2,1:lx3,2)=intvars%sigP(i1start:i1end,i2start:i2end,i3start:i3end)
-    intvars%user_output(1:lx1,1:lx2,1:lx3,3)=intvars%sigH(i1start:i1end,i2start:i2end,i3start:i3end)
-    intvars%user_output(1:lx1,1:lx2,1:lx3,4)=intvars%sigNCP(i1start:i1end,i2start:i2end,i3start:i3end)
-    intvars%user_output(1:lx1,1:lx2,1:lx3,5)=intvars%sigNCH(i1start:i1end,i2start:i2end,i3start:i3end)
+!    intvars%user_output(1:lx1,1:lx2,1:lx3,1)=intvars%sig0(i1start:i1end,i2start:i2end,i3start:i3end)
+!    intvars%user_output(1:lx1,1:lx2,1:lx3,2)=intvars%sigP(i1start:i1end,i2start:i2end,i3start:i3end)
+!    intvars%user_output(1:lx1,1:lx2,1:lx3,3)=intvars%sigH(i1start:i1end,i2start:i2end,i3start:i3end)
+!    intvars%user_output(1:lx1,1:lx2,1:lx3,4)=intvars%sigNCP(i1start:i1end,i2start:i2end,i3start:i3end)
+!    intvars%user_output(1:lx1,1:lx2,1:lx3,5)=intvars%sigNCH(i1start:i1end,i2start:i2end,i3start:i3end)
 
     !! MZ -- I'm going to move these to the user_output array so you'll need to adjust your scripts to accommodate this...
     !intvars%production_rate(1:lx1,1:lx2,1:lx3,1:intvars%nparms) = intvars%Prionize(i1start:i1end,i2start:i2end,i3start:i3end,1:intvars%nparms)
-    intvars%user_output(1:lx1,1:lx2,1:lx3,6:10) = &
-            intvars%Prionize(i1start:i1end,i2start:i2end,i3start:i3end,1:5)    
+!    intvars%user_output(1:lx1,1:lx2,1:lx3,6:10) = &
+!            intvars%Prionize(i1start:i1end,i2start:i2end,i3start:i3end,1:5)
+
+    ! MZ pointers don't preserve lbound,ubound info; so manually skip over ghost cells
+    i1start=lbound(Phi,1)+2
+    i1end=i1start+lx1-1
+    i2start=lbound(Phi,2)+2
+    i2end=i2start+lx2-1
+    i3start=lbound(Phi,3)+2
+    i3end=i3start+lx2-1
+    intvars%user_output(1:lx1,1:lx2,1:lx3,1)=Phi(i1start:i1end,i2start:i2end,i3start:i3end)
   end subroutine user_populate
 
 

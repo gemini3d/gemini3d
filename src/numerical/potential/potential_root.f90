@@ -17,7 +17,7 @@ contains
     real(wp), dimension(1:lx1,1:lx2,1:lx3) :: J1pol,J2pol,J3pol
     real(wp), dimension(1:lx1,1:lx2,1:lx3) :: srcterm!,divJperp
     real(wp), dimension(1:lx1,1:lx2,1:lx3) :: E1prev,E2prev,E3prev
-    real(wp), dimension(-1:lx1+2,-1:lx2+2,-1:lx3+2) :: Phi    ! FIXME: why is this a local copy? main program doesn't need?
+!    real(wp), dimension(-1:lx1+2,-1:lx2+2,-1:lx3+2) :: Phi    ! FIXME: why is this a local copy? main program doesn't need?
     real(wp), dimension(1:lx2,1:lx3) :: SigPint2,SigPint3,SigHint,incapint,srctermint
     real(wp), dimension(1:lx2all,1:lx3all) :: SigPint2all,SigPint3all,SigHintall,incapintall,srctermintall
     real(wp), dimension(1:lx2all,1:lx3all) :: Phislab,Phislab0
@@ -338,6 +338,7 @@ contains
       print *, 'Min/Max values of potential:  ',minval(Phi(1:lx1,1:lx2,1:lx3)),maxval(Phi(1:lx1,1:lx2,1:lx3))
       print *, 'Min/Max values of full grid potential:  ',minval(Phiall(1:lx1,1:lx2all,1:lx3all)), &
                  maxval(Phiall(1:lx1,1:lx2all,1:lx3all))
+      print*, 'Min/max values of local grid potential:  ',minval(Phi(1:lx1,1:lx2,1:lx3)),maxval(Phi(1:lx1,1:lx2,1:lx3))
     endif
     !R-------
 

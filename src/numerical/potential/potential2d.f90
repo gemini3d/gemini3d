@@ -149,7 +149,8 @@ contains
         flagsdirich=[0,0,1,1]
       end if
     else if (flagdirich==2) then    ! Neumann all
-      flagsdirich=[0,0,0,0]
+      !flagsdirich=[0,0,0,0]
+      flagsdirich=[0,0,1,0]
     else                       ! Dirichlet top
       if (gridflag==1) then    ! inverted
         flagsdirich=[1,0,1,1]

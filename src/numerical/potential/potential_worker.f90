@@ -14,7 +14,7 @@ module procedure potential_workers_mpi
   real(wp), dimension(1:lx1,1:lx2,1:lx3) :: J1pol,J2pol,J3pol
   real(wp), dimension(1:lx1,1:lx2,1:lx3) :: srcterm!,divJperp
   real(wp), dimension(1:lx1,1:lx2,1:lx3) :: E1prev,E2prev,E3prev
-  real(wp), dimension(-1:lx1+2,-1:lx2+2,-1:lx3+2) :: Phi    ! FIXME: why a local copy???
+!  real(wp), dimension(-1:lx1+2,-1:lx2+2,-1:lx3+2) :: Phi    ! FIXME: why a local copy???
   real(wp), dimension(1:lx1,1:lx2,1:lx3) :: integrand,sigintegral    !general work array for doing integrals
   real(wp), dimension(1:lx2,1:lx3) :: SigPint2,SigPint3,SigHint,incapint,srctermint
   real(wp), dimension(1:lx1,1:lx2,1:lx3) :: sig0scaled,sigPscaled,sigHscaled

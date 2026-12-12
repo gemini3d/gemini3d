@@ -51,7 +51,7 @@ interface ! potential_worker.f90
                                             muP,muH, &
                                             incap,vs2,vs3,vn2,vn3,cfg,B1,ns,Ts,x, &
                                             flagdirich,E02src,E03src,Vminx1slab,Vmaxx1slab, &
-                                            E1,E2,E3,J1,J2,J3)
+                                            E1,E2,E3,J1,J2,J3,Phi)
     integer, intent(in) :: it
     real(wp), intent(in) :: t,dt
     real(wp), dimension(:,:,:), intent(in) ::  sig0,sigP,sigH,sigPgrav,sigHgrav
@@ -69,7 +69,7 @@ interface ! potential_worker.f90
     !! viz. they need to be zeroed out if there is a lagrangian grid...
     real(wp), dimension(:,:), intent(inout) :: Vminx1slab,Vmaxx1slab
     !! need to be able to convert into potential normal deriv.
-    real(wp), dimension(-1:,-1:,-1:), intent(inout) :: E1,E2,E3,J1,J2,J3
+    real(wp), dimension(-1:,-1:,-1:), intent(inout) :: E1,E2,E3,J1,J2,J3,Phi
     !! intent(out)
   end subroutine potential_workers_mpi
 end interface
@@ -80,7 +80,7 @@ interface !< potential_root.f90
                                               incap,vs2,vs3,vn2,vn3,cfg,B1,ns,Ts,x, &
                                               flagdirich,E02src,E03src,Vminx1,Vmaxx1,Vminx2,Vmaxx2,Vminx3,Vmaxx3, &
                                               Vminx1slab,Vmaxx1slab, &
-                                              E1,E2,E3,J1,J2,J3,Phiall,ymd,UTsec)
+                                              E1,E2,E3,J1,J2,J3,Phi,Phiall,ymd,UTsec)
     integer, intent(in) :: it
     real(wp), intent(in) :: t,dt
     real(wp), dimension(:,:,:), intent(in) ::  sig0,sigP,sigH,sigPgrav,sigHgrav
@@ -98,7 +98,7 @@ interface !< potential_root.f90
     real(wp), dimension(:,:), intent(in) :: Vminx2,Vmaxx2
     real(wp), dimension(:,:), intent(in) :: Vminx3,Vmaxx3
     real(wp), dimension(:,:), intent(inout) :: Vminx1slab,Vmaxx1slab    !need to be able to convert into pot. normal deriv.
-    real(wp), dimension(-1:,-1:,-1:), intent(inout) :: E1,E2,E3,J1,J2,J3
+    real(wp), dimension(-1:,-1:,-1:), intent(inout) :: E1,E2,E3,J1,J2,J3,Phi
     !! intent(out)
     real(wp), dimension(-1:,-1:,-1:), intent(inout) :: Phiall
     !! not good form, but I'm lazy...  Forgot what I meant by this...
@@ -109,7 +109,8 @@ end interface
 
 contains
   subroutine electrodynamics_curv(it,t,dt,nn,vn2,vn3,Tn,cfg,ns,Ts,vs1,B1,vs2,vs3,x,efield, &
-                           E1,E2,E3,J1,J2,J3,Phiall,flagdirich,Vminx1,Vmaxx1,Vminx2,Vmaxx2,Vminx3,Vmaxx3, &
+                           E1,E2,E3,J1,J2,J3,Phi,Phiall,flagdirich, &
+                           Vminx1,Vmaxx1,Vminx2,Vmaxx2,Vminx3,Vmaxx3, &
                            Vminx1slab,Vmaxx1slab,E01,E02,E03, &
                            ymd,UTsec,sig0,sigP,sigH,sigNCP,sigNCH)
 
@@ -132,7 +133,7 @@ contains
     real(wp), dimension(-1:,-1:,-1:,:), intent(inout) ::  vs2,vs3
     class(curvmesh), intent(in) :: x
     type(efielddata), intent(inout) :: efield
-    real(wp), dimension(-1:,-1:,-1:), intent(inout) :: E1,E2,E3,J1,J2,J3
+    real(wp), dimension(-1:,-1:,-1:), intent(inout) :: E1,E2,E3,J1,J2,J3,Phi
     !! intent(out)
     real(wp), dimension(:,:,:), pointer, intent(inout) :: Phiall
     real(wp), dimension(:,:,:), intent(inout) :: sig0,sigP,sigH,sigNCP,sigNCH
@@ -202,12 +203,12 @@ contains
         call potential_workers_mpi(it,t,dt,sig0,sigP,sigH,sigPgrav,sigHgrav,muP,muH,incap,vs2,vs3, &
                                      vn2,vn3,cfg,B1,ns,Ts,x,flagdirich,E02src,E03src, &
                                      Vminx1slab,Vmaxx1slab, &
-                                     E1,E2,E3,J1,J2,J3)
+                                     E1,E2,E3,J1,J2,J3,Phi)
       else
         call potential_root_mpi(it,t,dt,sig0,sigP,sigH,sigPgrav,sigHgrav,muP,muH,incap,vs2,vs3,vn2,vn3,cfg,B1,ns,Ts,x, &
                                   flagdirich,E02src,E03src,Vminx1,Vmaxx1,Vminx2,Vmaxx2,Vminx3,Vmaxx3, &
                                   Vminx1slab,Vmaxx1slab, &
-                                  E1,E2,E3,J1,J2,J3,Phiall,ymd,UTsec)
+                                  E1,E2,E3,J1,J2,J3,Phi,Phiall,ymd,UTsec)
       end if
       call cpu_time(tfin)
 
