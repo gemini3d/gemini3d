@@ -142,16 +142,17 @@ contains
     integer, dimension(4) :: flagsdirich
 
     ! Convert ionospheric top boundary conditions (top current or potential) into 4 sides for solver
-    if (flagdirich==0) then    ! Neumann top
+    if (flagdirich==0) then    ! Neumann top and bottom; Dirichlet on sides
       if (gridflag==1) then    !inverted
         flagsdirich=[0,0,1,1]
       else
         flagsdirich=[0,0,1,1]
       end if
-    else if (flagdirich==2) then    ! Neumann all
-      !flagsdirich=[0,0,0,0]
+    else if (flagdirich==2) then    ! Neumann all, ill-conditioned -- use with caution
+      flagsdirich=[0,0,0,0]
+    else if (flagdirich==3) then    ! the min x2,3 side will be treated as Dirichlet
       flagsdirich=[0,0,1,0]
-    else                       ! Dirichlet top
+    else                            ! Dirichlet top, Neumann elsewhere
       if (gridflag==1) then    ! inverted
         flagsdirich=[1,0,1,1]
       else

@@ -473,7 +473,7 @@ Each frame electric field input file has variables:
 "Vminx1it"      ! (llon,llat) potential or FAC boundary condition at the location of minimum x1 vs. mlon,mlat
 "Vminx2ist"     ! (llat) potential boundary condition at the location of minimum x2 vs. mlat
 "Vminx3ist"     ! (llon) potential boundary condition at the location of minimum x3 vs. mlon
-"flagdirich"    ! (1) whether to treat the data in Vmax{min}x1 arrays as potential (1 value) or FAC (0 value)
+"flagdirich"    ! (1) how to treat the data in Vmax{min}x1 arrays Neumann on top and bottom (1 value), all Dirchlet (0 value), all Neumann (ill-conditioned, 2), or all Neumann with min x2,3 side Dirichlet (3 value)
 ```
 
 In cases where a quasi-electrodynamic solution is done both the electric field and potential will be assumed to go to zero at the lateral (x2,3) boundaries of the model - unless periodic x3 boundary conditions are chosen (these are set in the config.nml file).
