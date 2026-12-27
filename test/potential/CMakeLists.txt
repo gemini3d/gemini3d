@@ -1,5 +1,10 @@
 set_property(DIRECTORY PROPERTY LABELS potential)
 
+add_executable(gemini_perpgravcurrents test_perpgravcurrents.f90)
+target_link_libraries(gemini_perpgravcurrents PRIVATE gemini3d_mpi gemini3d MUMPS::MUMPS)
+add_test(NAME GeminiPotentialGravCurrents COMMAND gemini_perpgravcurrents)
+set_tests_properties(GeminiPotentialGravCurrents PROPERTIES LABELS "gemini3d:unit")
+
 # --- potential 2D test
 
 set(_potential2d_testfile ${CMAKE_CURRENT_BINARY_DIR}/test_potential2d.h5)
