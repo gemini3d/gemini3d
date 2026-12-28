@@ -559,7 +559,7 @@ contains
     real(wp), dimension(-1:,-1:,-1:), intent(inout) :: J2, J3
 
     J2(1:lx1,1:lx2,1:lx3)=J2(1:lx1,1:lx2,1:lx3)+sigPgrav*g2-sigHgrav*g3
-    J3(1:lx1,1:lx2,1:lx3)=J2(1:lx1,1:lx2,1:lx3)+sigHgrav*g2+sigPgrav*g3
+    J3(1:lx1,1:lx2,1:lx3)=J3(1:lx1,1:lx2,1:lx3)+sigHgrav*g2+sigPgrav*g3
   end subroutine acc_perpgravcurrents
 
 

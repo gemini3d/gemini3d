@@ -4,6 +4,18 @@ intel_fortran_main_linker(audit_cartmesh_metrics)
 add_test(NAME audit:cartmesh_metrics COMMAND audit_cartmesh_metrics)
 set_tests_properties(audit:cartmesh_metrics PROPERTIES LABELS "unit;audit;numerics")
 
+add_executable(audit_gravcurrents gravcurrents.f90)
+target_link_libraries(audit_gravcurrents PRIVATE gemini3d_mpi gemini3d MUMPS::MUMPS)
+intel_fortran_main_linker(audit_gravcurrents)
+add_test(NAME audit:gravcurrents COMMAND audit_gravcurrents)
+set_tests_properties(audit:gravcurrents PROPERTIES LABELS "unit;audit;numerics")
+
+add_executable(audit_background_efield background_efield.f90)
+target_link_libraries(audit_background_efield PRIVATE potential_nompi gemini3d_mpi gemini3d MUMPS::MUMPS)
+intel_fortran_main_linker(audit_background_efield)
+add_test(NAME audit:background_efield COMMAND audit_background_efield)
+set_tests_properties(audit:background_efield PROPERTIES LABELS "unit;audit;numerics")
+
 add_executable(audit_halo_end halo_end.f90)
 target_link_libraries(audit_halo_end PRIVATE mpimod const gemini3d MPI::MPI_Fortran)
 intel_fortran_main_linker(audit_halo_end)
