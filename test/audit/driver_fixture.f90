@@ -6,8 +6,9 @@ use gemini3d_config, only: gemini_cfg
 use timeutils, only: shift_datetime,elapsed_seconds
 implicit none
 type, extends(inputdata) :: linear_driver
-  integer :: origin(3),loads=0
+  integer :: origin(3),loads=0,first_previous_date(3)
   real(wp) :: origin_ut,value
+  real(wp) :: first_previous_ut
 contains
   procedure :: init=>fixture_init
   procedure :: set_coordsi=>fixture_coords
@@ -49,6 +50,10 @@ subroutine fixture_load(self,t,dtmodel,ymdtmp,UTsectmp)
   integer,intent(inout)::ymdtmp(3)
   real(wp),intent(inout)::UTsectmp
   ymdtmp=self%ymdref(:,2);UTsectmp=self%UTsecref(2)
+  if (self%loads==0) then
+    self%first_previous_date=ymdtmp
+    self%first_previous_ut=UTsectmp
+  endif
   call shift_datetime(self%dt,ymdtmp,UTsectmp)
   self%value=5+2*elapsed_seconds(self%origin,self%origin_ut,ymdtmp,UTsectmp)
   self%loads=self%loads+1
