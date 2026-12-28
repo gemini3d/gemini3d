@@ -28,7 +28,7 @@ Owner: Geomagnetic and grid specialist. Acceptance: Independent official-calcula
 
 ## R04 - open_with_component_progress
 
-Completed components: Stable ETD correction; independent aggregate number/momentum/internal-energy production and loss ledgers; explicit standard-energy temperature-floor additions; strict per-step coverage checks. Nonuniform polarization stencils and periodic directional conductances have focused solver regressions; these do not establish curvilinear convergence or complete conservation.
+Completed components: Stable ETD correction; independent aggregate number/momentum/internal-energy production and loss ledgers; explicit standard-energy temperature-floor additions; strict per-step coverage checks. Nonuniform polarization stencils, periodic directional conductances, and field-aligned current boundary flux on varying-area grids have focused regressions; these do not establish curvilinear convergence or complete conservation.
 
 Required next: Finish individual chemistry/collision channels, work and conductive boundary terms, all cleanup/kinetic/internal-energy accounting, and full coupled space/time refinement.
 

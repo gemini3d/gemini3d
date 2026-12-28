@@ -643,7 +643,7 @@ contains
               J1(1:lx1,1:lx2,1:lx3)=integral3D1_curv_alt(divJperp,x,1,lx1)    !int divperp of BG current, go from maxval(x1) to location of interest
               do ix1=1,lx1
                 J1(ix1,1:lx2,1:lx3)= 1/x%h2(ix1,1:lx2,1:lx3)/x%h3(ix1,1:lx2,1:lx3)* &
-                                 (x%h2(1,1:lx2,1:lx3)*x%h3(1,1:lx2,1:lx3)*Vmaxx1slab+J1(ix1,1:lx2,1:lx3))
+                                 (x%h2(lx1,1:lx2,1:lx3)*x%h3(lx1,1:lx2,1:lx3)*Vmaxx1slab+J1(ix1,1:lx2,1:lx3))
               end do
             else
     !          if (debug) print *, 'Source in southern hemisphere...'
@@ -670,7 +670,7 @@ contains
             !! int divperp of BG current, go from maxval(x1) to location of interest
             do ix1=1,lx1
               J1(ix1,1:lx2,1:lx3)= 1/x%h2(ix1,1:lx2,1:lx3)/x%h3(ix1,1:lx2,1:lx3)* &
-                               (x%h2(1,1:lx2,1:lx3)*x%h3(1,1:lx2,1:lx3)*Vmaxx1slab+J1(ix1,1:lx2,1:lx3))
+                               (x%h2(lx1,1:lx2,1:lx3)*x%h3(lx1,1:lx2,1:lx3)*Vmaxx1slab+J1(ix1,1:lx2,1:lx3))
             end do
 
           end if
