@@ -4,7 +4,7 @@ This file records program obligations and component progress. The issued package
 
 ## R01 - open_with_component_progress
 
-Completed components: Nine original native reference cases preserved; stable ETD analytic probes and review notes added. Focused regressions cover gravity-current accumulation, lower-bound gradients, ghosted background-field mapping, and field-resolved voltage/current boundaries. The unsupported 3D all-Neumann boundary mode is rejected explicitly.
+Completed components: Nine original native reference cases preserved; stable ETD analytic probes and review notes added. Focused regressions cover gravity-current accumulation, lower-bound gradients, ghosted background-field mapping, and field-resolved voltage/current boundaries. The unsupported 3D all-Neumann boundary mode is rejected on every MPI rank before the solver communication begins.
 
 Required next: Maintainer reviews both the case-specific ESF floor and stable ETD correction; approval must identify the actual branch.
 

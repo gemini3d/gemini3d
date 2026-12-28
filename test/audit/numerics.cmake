@@ -28,6 +28,22 @@ if(Python_Interpreter_FOUND)
   set_tests_properties(audit:fieldresolved_unsupported_boundary PROPERTIES TIMEOUT 30 LABELS "unit;audit;numerics")
 endif()
 
+add_executable(audit_fieldresolved_mpi_guard fieldresolved_mpi_guard.f90)
+target_link_libraries(audit_fieldresolved_mpi_guard PRIVATE gemini3d_mpi gemini3d MUMPS::MUMPS MPI::MPI_Fortran)
+intel_fortran_main_linker(audit_fieldresolved_mpi_guard)
+test_mpi_command(2 "" fieldresolved_mpi_cmd)
+add_test(NAME audit:fieldresolved_mpi_supported
+  COMMAND ${fieldresolved_mpi_cmd} $<TARGET_FILE:audit_fieldresolved_mpi_guard> supported)
+test_mpi_props(audit:fieldresolved_mpi_supported 2)
+set_tests_properties(audit:fieldresolved_mpi_supported PROPERTIES TIMEOUT 30 LABELS "unit;audit;numerics;mpi")
+if(Python_Interpreter_FOUND)
+  add_test(NAME audit:fieldresolved_mpi_unsupported
+    COMMAND ${Python_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/check_mpi_fieldresolved_guard.py
+      ${fieldresolved_mpi_cmd} $<TARGET_FILE:audit_fieldresolved_mpi_guard> unsupported)
+  test_mpi_props(audit:fieldresolved_mpi_unsupported 2)
+  set_tests_properties(audit:fieldresolved_mpi_unsupported PROPERTIES TIMEOUT 30 LABELS "unit;audit;numerics;mpi")
+endif()
+
 add_executable(audit_polarization_constant polarization_constant.f90)
 target_link_libraries(audit_polarization_constant PRIVATE PDEelliptic const gemini3d MPI::MPI_Fortran MUMPS::MUMPS)
 intel_fortran_main_linker(audit_polarization_constant)
