@@ -163,7 +163,7 @@ contains
                 !error stop
 
                 if (debug) print *, '!!!GEMINI detects static potential solve, periodic...'
-                Phislab = potential2D_polarization_periodic(srctermintall,SigPint2all,SigHintall, &
+                Phislab = potential2D_polarization_periodic(srctermintall,SigPint2all,SigPint3all,SigHintall, &
                                          incapintall,v2slaball,v3slaball, &
                                          Vminx2slice,Vmaxx2slice,Vminx3slice,Vmaxx3slice, &
                                          dt,x,Phislab0,perflag,it)
@@ -179,7 +179,7 @@ contains
               !! note that this solver is only valid for cartesian meshes, unless the inertial capacitance is set to zero
             else
               if (debug) print *, '!!!User selected dynamic, periodic solve...'
-              Phislab = potential2D_polarization_periodic(srctermintall,SigPint2all,SigHintall, &
+              Phislab = potential2D_polarization_periodic(srctermintall,SigPint2all,SigPint3all,SigHintall, &
                                          incapintall,v2slaball,v3slaball, &
                                          Vminx2slice,Vmaxx2slice,Vminx3slice,Vmaxx3slice, &
                                          dt,x,Phislab0,perflag,it)

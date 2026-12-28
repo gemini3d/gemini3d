@@ -83,8 +83,9 @@ interface ! potential2d.f90
     real(wp), dimension(size(SigP2,1),size(SigP2,2)) :: potential2D_polarization
   end function potential2D_polarization
 
-  module function potential2D_polarization_periodic(srcterm,SigP,SigH,Cm,v2,v3,Vminx2,Vmaxx2,Vminx3,Vmaxx3,dt,x,Phi0,perflag,it)
-    real(wp), dimension(:,:), intent(in) :: srcterm,SigP,SigH,Cm,v2,v3
+  module function potential2D_polarization_periodic(srcterm,SigP2,SigP3,SigH,Cm,v2,v3, &
+                                                     Vminx2,Vmaxx2,Vminx3,Vmaxx3,dt,x,Phi0,perflag,it)
+    real(wp), dimension(:,:), intent(in) :: srcterm,SigP2,SigP3,SigH,Cm,v2,v3
     real(wp), dimension(:), intent(in) :: Vminx2,Vmaxx2
     real(wp), dimension(:), intent(in) :: Vminx3,Vmaxx3
     real(wp), intent(in) :: dt
@@ -92,7 +93,7 @@ interface ! potential2d.f90
     real(wp), dimension(:,:), intent(in) :: Phi0
     logical, intent(in) :: perflag
     integer, intent(in) :: it
-    real(wp), dimension(size(SigP,1),size(SigP,2)) :: potential2D_polarization_periodic
+    real(wp), dimension(size(SigP2,1),size(SigP2,2)) :: potential2D_polarization_periodic
   end function potential2D_polarization_periodic
 
   module function potential2D_fieldresolved(srcterm,sig0,sigP,Vminx1,Vmaxx1,Vminx3,Vmaxx3,x,flagdirich,perflag,it)
@@ -261,8 +262,16 @@ contains
     !
 
     !ADJUST THE BOUNDARY CONDITION TO POTENTIAL DERIVATIVE INSTEAD OF CURRENT DENSITY
-    Vminx1pot=-1*Vminx1/sig0(1,:,:)
-    Vmaxx1pot=-1*Vmaxx1/sig0(lx1,:,:)
+    select case (flagdirich)
+    case (0)
+      Vminx1pot=-Vminx1/sig0(1,:,:)
+      Vmaxx1pot=-Vmaxx1/sig0(lx1,:,:)
+    case (1)
+      Vminx1pot=Vminx1
+      Vmaxx1pot=Vmaxx1
+    case default
+      error stop '3D field-resolved potential: unsupported boundary mode'
+    end select
 
 
     !CALL CARTESIAN SOLVER ON THE DECIMATED GRID
@@ -366,9 +375,16 @@ contains
     Ec=gradsigP3-gradsigH2
     Fc=gradsig01
 
-    !ADJUST THE BOUNDARY CONDITION TO POTENTIAL DERIVATIVE INSTEAD OF CURRENT DENSITY
-    Vminx1pot=-1*Vminx1/sig0(1,:,:)
-    Vmaxx1pot=-1*Vmaxx1/sig0(lx1,:,:)
+    select case (flagdirich)
+    case (0)
+      Vminx1pot=-Vminx1/sig0(1,:,:)
+      Vmaxx1pot=-Vmaxx1/sig0(lx1,:,:)
+    case (1)
+      Vminx1pot=Vminx1
+      Vmaxx1pot=Vmaxx1
+    case default
+      error stop '3D field-resolved potential: unsupported boundary mode'
+    end select
 
     ! call solver on the full grid
     if (x%flagper) then
@@ -461,8 +477,16 @@ contains
     end if
 
     !ADJUST THE BOUNDARY CONDITION TO POTENTIAL DERIVATIVE INSTEAD OF CURRENT DENSITY
-    Vminx1pot=-1*Vminx1/sig0(1,:,:)
-    Vmaxx1pot=-1*Vmaxx1/sig0(lx1trunc,:,:)
+    select case (flagdirich)
+    case (0)
+      Vminx1pot=-Vminx1/sig0(1,:,:)
+      Vmaxx1pot=-Vmaxx1/sig0(lx1trunc,:,:)
+    case (1)
+      Vminx1pot=Vminx1
+      Vmaxx1pot=Vmaxx1
+    case default
+      error stop '3D field-resolved potential: unsupported boundary mode'
+    end select
 
     ! allocate and assign truncated variables
     allocate(Actrunc(1:lx1trunc,1:lx2,1:lx3))

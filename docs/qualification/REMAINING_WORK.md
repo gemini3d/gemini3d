@@ -4,7 +4,7 @@ This file records program obligations and component progress. The issued package
 
 ## R01 - open_with_component_progress
 
-Completed components: Nine original native reference cases preserved; stable ETD analytic probes and review notes added.
+Completed components: Nine original native reference cases preserved; stable ETD analytic probes and review notes added. Focused regressions cover gravity-current accumulation, lower-bound gradients, ghosted background-field mapping, and field-resolved voltage/current boundaries. The unsupported 3D all-Neumann boundary mode is rejected explicitly.
 
 Required next: Maintainer reviews both the case-specific ESF floor and stable ETD correction; approval must identify the actual branch.
 
@@ -28,7 +28,7 @@ Owner: Geomagnetic and grid specialist. Acceptance: Independent official-calcula
 
 ## R04 - open_with_component_progress
 
-Completed components: Stable ETD correction; independent aggregate number/momentum/internal-energy production and loss ledgers; explicit standard-energy temperature-floor additions; strict per-step coverage checks.
+Completed components: Stable ETD correction; independent aggregate number/momentum/internal-energy production and loss ledgers; explicit standard-energy temperature-floor additions; strict per-step coverage checks. Nonuniform polarization stencils and periodic directional conductances have focused solver regressions; these do not establish curvilinear convergence or complete conservation.
 
 Required next: Finish individual chemistry/collision channels, work and conductive boundary terms, all cleanup/kinetic/internal-energy accounting, and full coupled space/time refinement.
 

@@ -16,6 +16,32 @@ intel_fortran_main_linker(audit_background_efield)
 add_test(NAME audit:background_efield COMMAND audit_background_efield)
 set_tests_properties(audit:background_efield PROPERTIES LABELS "unit;audit;numerics")
 
+add_executable(audit_fieldresolved_boundary fieldresolved_boundary.f90)
+target_link_libraries(audit_fieldresolved_boundary PRIVATE gemini3d_mpi gemini3d MUMPS::MUMPS)
+intel_fortran_main_linker(audit_fieldresolved_boundary)
+add_test(NAME audit:fieldresolved_boundary COMMAND audit_fieldresolved_boundary)
+set_tests_properties(audit:fieldresolved_boundary PROPERTIES LABELS "unit;audit;numerics")
+if(Python_Interpreter_FOUND)
+  add_test(NAME audit:fieldresolved_unsupported_boundary
+    COMMAND ${Python_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/check_fieldresolved_boundary_failure.py
+      $<TARGET_FILE:audit_fieldresolved_boundary>)
+  set_tests_properties(audit:fieldresolved_unsupported_boundary PROPERTIES TIMEOUT 30 LABELS "unit;audit;numerics")
+endif()
+
+add_executable(audit_polarization_constant polarization_constant.f90)
+target_link_libraries(audit_polarization_constant PRIVATE PDEelliptic const gemini3d MPI::MPI_Fortran MUMPS::MUMPS)
+intel_fortran_main_linker(audit_polarization_constant)
+foreach(boundary IN ITEMS periodic nonperiodic)
+  add_test(NAME audit:polarization_constant_${boundary} COMMAND audit_polarization_constant ${boundary})
+  set_tests_properties(audit:polarization_constant_${boundary} PROPERTIES LABELS "unit;audit;numerics")
+endforeach()
+
+add_executable(audit_polarization_anisotropy polarization_anisotropy.f90)
+target_link_libraries(audit_polarization_anisotropy PRIVATE PDEelliptic const gemini3d MPI::MPI_Fortran MUMPS::MUMPS)
+intel_fortran_main_linker(audit_polarization_anisotropy)
+add_test(NAME audit:polarization_anisotropy COMMAND audit_polarization_anisotropy)
+set_tests_properties(audit:polarization_anisotropy PROPERTIES LABELS "unit;audit;numerics")
+
 add_executable(audit_halo_end halo_end.f90)
 target_link_libraries(audit_halo_end PRIVATE mpimod const gemini3d MPI::MPI_Fortran)
 intel_fortran_main_linker(audit_halo_end)
