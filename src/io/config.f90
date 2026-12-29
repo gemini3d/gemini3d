@@ -18,6 +18,7 @@ type :: gemini_cfg
   integer :: potsolve=1,flagperiodic=0,flagoutput=1
   logical :: nooutput = .false.
   logical :: dryrun = .false.
+  logical :: mumps_recompute = .false.
   ! Missing spatial coverage is an error unless explicitly allowed and flagged.
   logical :: allow_missing_spatial = .false.
 

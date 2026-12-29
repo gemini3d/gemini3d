@@ -43,6 +43,7 @@ Teinf = 1500.0                ! Teinf:  exospheric electron temperature
 potsolve = 1                  ! solve electrodynamics:   0 - disturbance solve off; 1 - field-integrated electrostatic; 3 - field-resolved electrostatic; 2 - unsupported
 flagperiodic = 0              ! whether to consider the x3 dimension periodic:  0 - no; nonzero - yes; 1 - yes and force periodicity in glat/glon across x3 (good for instability simulations needed a uniform background neutral atmosphere and SZA)
 flagoutput = 1                ! what information to put in output files:  1 - all state variables; 2 - averaged plasma parameters; 3 - electron density only
+mumps_recompute = .false.      ! false - reuse MUMPS permutation after first factorization; true - recompute ordering for changing conductance matrices
 /
 
 ! Inputs file locations and format

@@ -67,7 +67,7 @@ def main():
 
         def floor_ok(s):
             rows = [line.split() for line in s.splitlines() if 'AUDIT_CONFIG' in line]
-            return bool(rows) and all(math.isclose(float(row[-2]), 1e-100, rel_tol=1e-12, abs_tol=0)
+            return bool(rows) and all(math.isclose(float(row[-3]), 1e-100, rel_tol=1e-12, abs_tol=0)
                                       for row in rows)
 
         good = {
@@ -75,6 +75,7 @@ def main():
             'inline_indented_uppercase': BASE + '\n  &NEUTRAL_BG msis_version=21 /\n',
             'inline_comment': BASE + '\n&evibcool ! group comment\nflagevibcool=1\n/\n',
             'empty_optional': BASE + '\n&neutral_BG\n/\n',
+            'mumps_recompute_enabled': BASE.replace('flagoutput=1', 'flagoutput=1\nmumps_recompute=.true.'),
             'neutral_minimum_altitude': BASE + '\n&neutral_perturb flagdneu=1, interptype=3, dtneu=60, dzn=2000, zmin=70000, source_dir="n" /\n',
         }
         for name, value in good.items():
@@ -83,7 +84,9 @@ def main():
             if name == 'inline_indented_uppercase':
                 pred = lambda s: floor_ok(s) and any('AUDIT_CONFIG' in x and x.split()[1] == '21' for x in s.splitlines())
             if name == 'neutral_minimum_altitude':
-                pred = lambda s: floor_ok(s) and any('AUDIT_CONFIG' in x and math.isclose(float(x.split()[-1]), 70000, rel_tol=0, abs_tol=1e-6) for x in s.splitlines())
+                pred = lambda s: floor_ok(s) and any('AUDIT_CONFIG' in x and math.isclose(float(x.split()[-2]), 70000, rel_tol=0, abs_tol=1e-6) for x in s.splitlines())
+            if name == 'mumps_recompute_enabled':
+                pred = lambda s: floor_ok(s) and any('AUDIT_CONFIG' in x and x.split()[-1].upper() in ('T','TRUE') for x in s.splitlines())
             run('config:' + name, 'audit_config', [f], True, pred)
 
         first = tmp / 'saved_first.nml'
@@ -93,7 +96,7 @@ def main():
         def saved_reset(s):
             rows = [line.split() for line in s.splitlines() if 'AUDIT_CONFIG' in line]
             return (len(rows) == 2 and rows[0][1] == '21' and rows[1][1] == '0'
-                    and rows[0][-3] == '1' and rows[1][-3] == '0' and floor_ok(s))
+                    and rows[0][-4] == '1' and rows[1][-4] == '0' and floor_ok(s))
         run('config:repeated_read_resets_defaults', 'audit_config', [first, second], True, saved_reset)
 
         bad = {

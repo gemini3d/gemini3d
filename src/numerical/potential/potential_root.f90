@@ -37,7 +37,7 @@ contains
     real(wp), dimension(1:lx2all,1:lx3all) :: SigPBC2all,SigPBC3all,SigHBC2all,SigHBC3all
 
     !> store a cached ordering for later use (improves performance substantially)
-    perflag=.true.
+    perflag=.not.cfg%mumps_recompute
 
   !  call potential_sourceterms(sigP,sigH,sigPgrav,sigHgrav,E02src,E03src,vn2,vn3,B1,muP,muH,ns,Ts,x, &
   !                             cfg%flaggravdrift,cfg%flagdiamagnetic,cfg%flagnodivJ0,srcterm)

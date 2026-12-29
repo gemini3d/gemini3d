@@ -29,6 +29,7 @@ contains
     real(wp) :: tcfl
     real(wp) :: Teinf
     integer :: potsolve, flagperiodic=0, flagoutput, flagcap=0, flag_fang, flagdneu
+    logical :: mumps_recompute=.false.
     integer :: interptype
     real(wp) :: sourcemlat,sourcemlon
     real(wp) :: dtneu
@@ -85,7 +86,7 @@ contains
 
     namelist /base/ ymd, UTsec0, tdur, dtout, activ, tcfl, Teinf
     namelist /files/ file_format, indat_size, indat_grid, indat_file
-    namelist /flags/ potsolve, flagperiodic, flagoutput
+    namelist /flags/ potsolve, flagperiodic, flagoutput, mumps_recompute
     namelist /neutral_perturb/ flagdneu, interptype, sourcemlat, sourcemlon, dtneu, dxn, drhon, dzn, zmin, source_dir
     namelist /precip/ dtprec, prec_dir
     namelist /efield/ dtE0, E0_dir
@@ -119,6 +120,7 @@ contains
     ! Initialize on every read: declaration initializers have SAVE semantics.
     ymd=0; UTsec0=-1; tdur=-1; dtout=-1; activ=-1; tcfl=-1; Teinf=-1
     potsolve=-1; flagperiodic=0; flagoutput=-1; flagcap=0; flag_fang=2008; flagdneu=1
+    mumps_recompute=.false.
     interptype=0; sourcemlat=0; sourcemlon=0; dtneu=0; dxn=0; drhon=0; dzn=0; zmin=0
     dtprec=0; dtE0=0; dtglow=0; dtglowout=0; dtsolflux=0; dtneuBGfile=0
     indat_size=""; indat_grid=""; indat_file=""; file_format=""
@@ -163,6 +165,7 @@ contains
     cfg%potsolve = potsolve
     cfg%flagperiodic = flagperiodic
     cfg%flagoutput = flagoutput
+    cfg%mumps_recompute = mumps_recompute
 
     rewind(u)
     read(u, nml=files, iostat=i)
