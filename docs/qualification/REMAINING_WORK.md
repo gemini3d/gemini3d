@@ -4,7 +4,7 @@ This file records program obligations and component progress. The issued package
 
 ## R01 - open_with_component_progress
 
-Completed components: Nine original native reference cases preserved; stable ETD analytic probes and review notes added. Focused regressions cover gravity-current accumulation, lower-bound gradients, ghosted background-field mapping, and field-resolved voltage/current boundaries. The unsupported 3D all-Neumann boundary mode is rejected on every MPI rank before the solver communication begins.
+Completed components: Nine original native reference cases preserved; stable ETD analytic probes and review notes added. Focused regressions cover gravity-current accumulation, lower-bound gradients, ghosted background-field mapping, field-resolved voltage/current boundaries, GLOW transport/energy warnings, equivalent driver longitudes, native MSIS 2.1 NO, and configurable neutral-input minimum altitude. The unsupported 3D all-Neumann boundary mode is rejected on every MPI rank before the solver communication begins.
 
 Required next: Maintainer reviews both the case-specific ESF floor and stable ETD correction; approval must identify the actual branch.
 
@@ -36,7 +36,7 @@ Owner: Numerical lead. Acceptance: Predeclared mass/species/charge/momentum/ener
 
 ## R05 - maintain_selected_profile_qualification
 
-Completed components: Strict efield/precip required-field schemas, axis ordering, categorical flags, positive precipitation, full input hashes, native coverage and declared MPI layouts are covered by the research profile.
+Completed components: Strict efield/precip required-field schemas, axis ordering, categorical flags, positive precipitation, full input hashes, native coverage and declared MPI layouts are covered by the research profile. Longitude-equivalent targets preserve coverage, and uncovered electric-field/precipitation grids reject with explicit diagnostics unless missing spatial coverage is explicitly allowed.
 
 Required next: Maintain the unchanged scoped contract; exact-candidate execution evidence is supplied by the issued package register.
 
@@ -44,7 +44,7 @@ Owner: Solver engineer. Acceptance: Missing coverage cannot become an unlabelled
 
 ## R06 - maintain_selected_profile_qualification
 
-Completed components: Atomic root publication plus rank-local full-step state; saved fluid/electric/interface arrays, dt/deadlines; reconstructed frozen backgrounds and immutable drivers. Native trajectory/fault matrix targets frozen bounds.
+Completed components: Atomic root publication plus rank-local full-step state; saved fluid/electric/interface arrays, dt/deadlines; reconstructed frozen backgrounds and immutable drivers. Native trajectory/fault matrix targets frozen bounds. Cross-midnight neutral priming is covered, and restart core records reject incomplete, alternate-layout, precision, and field-resolved slab-only records.
 
 Required next: Maintain the unchanged scoped contract; exact-candidate execution evidence is supplied by the issued package register.
 
@@ -132,7 +132,7 @@ Owner: Coupling specialist. Acceptance: Manufactured exchange, conservation and 
 
 ## R17 - open_with_component_progress
 
-Completed components: Exact-restart admission now rejects alternate-energy and density/potential-only executables before work. Existing mode regression evidence retained.
+Completed components: Exact-restart admission now rejects alternate-energy and density/potential-only executables before work. Existing mode regression evidence retained. Neutral perturbation inputs now expose and validate a configurable minimum altitude across 2D Cartesian, 2D axisymmetric, and 3D MPI grids.
 
 Required next: Supply independent optional-mode references including HWM14 full simulations, then qualify each newly admitted geometry/BC, non-GNU compiler and multi-node layout.
 
