@@ -499,14 +499,6 @@ contains
     if (cfg%magcap<0 .or. cfg%PhiWBG<0 .or. cfg%W0BG<=0) error stop "config: invalid background/capacitance"
     if (cfg%diff_num_flux<0 .or. cfg%diff_num_flux>4) error stop "config: unsupported spectral distribution"
     if (cfg%kappa<=2 .or. cfg%bimax_frac<=0 .or. cfg%W0_char<=0) error stop "config: invalid Fang parameters"
-    if (cfg%flagdneu/=0) then
-      if (.not.any(cfg%interptype==[0,1,3,4,5,6])) error stop "config: unsupported neutral interpolation"
-      if (.not.all(ieee_is_finite([cfg%sourcemlat,cfg%sourcemlon,cfg%dxn,cfg%drhon,cfg%dzn,cfg%zmin]))) &
-        error stop "config: nonfinite neutral geometry"
-      if (abs(cfg%sourcemlat)>90) error stop "config: neutral latitude outside [-90,90]"
-      if (cfg%zmin<0) error stop "config: neutral minimum altitude must be nonnegative"
-      if (cfg%dzn<=0) error stop "config: neutral vertical spacing must be positive"
-    endif
     if (cfg%flagprecfile/=0) call positive_cadence(cfg%dtprec, "dtprec")
     if (cfg%flagE0file/=0) call positive_cadence(cfg%dtE0, "dtE0")
     if (cfg%flagdneu/=0) call positive_cadence(cfg%dtneu, "dtneu")
@@ -516,6 +508,14 @@ contains
     if (cfg%flagglow/=0) then
       call positive_cadence(cfg%dtglow, "dtglow")
       call positive_cadence(cfg%dtglowout, "dtglowout")
+    endif
+    if (cfg%flagdneu/=0) then
+      if (.not.any(cfg%interptype==[0,1,3,4,5,6])) error stop "config: unsupported neutral interpolation"
+      if (.not.all(ieee_is_finite([cfg%sourcemlat,cfg%sourcemlon,cfg%dxn,cfg%drhon,cfg%dzn,cfg%zmin]))) &
+        error stop "config: nonfinite neutral geometry"
+      if (abs(cfg%sourcemlat)>90) error stop "config: neutral latitude outside [-90,90]"
+      if (cfg%zmin<0) error stop "config: neutral minimum altitude must be nonnegative"
+      if (cfg%dzn<=0) error stop "config: neutral vertical spacing must be positive"
     endif
     if (.not.all(ieee_is_finite([mindens,mindensnull,mindensdiv]))) &
       error stop "config: density floors must be finite"
