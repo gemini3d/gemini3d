@@ -222,7 +222,7 @@ contains
     self%zn=>self%coord1; self%horzn=>self%coord2;
     self%rhon=>self%coord2
     self%horzn=[ ((real(ihorzn, wp)-1)*dhorzn, ihorzn=1,self%lhorzn) ]
-    self%zn=[ ((real(izn, wp)-1)*cfg%dzn, izn=1,self%lzn) ]
+    self%zn=[ (cfg%zmin+(real(izn, wp)-1)*cfg%dzn, izn=1,self%lzn) ]
     print *, 'Creating neutral grid with rho,z extent:  ',minval(self%horzn),maxval(self%horzn),minval(self%zn),maxval(self%zn)
 
     self%flagdatasize=.true.

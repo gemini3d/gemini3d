@@ -175,7 +175,7 @@ contains
 
       !calculate the z grid (same for all) and distribute to workers so we can figure out their x-y slabs
       print*, '...creating vertical grid and sending to workers...'
-      self%zn=[ ((real(izn, wp)-1)*cfg%dzn, izn=1,self%lzn) ]    !root calculates and distributes but this is the same for all workers - assmes that the max neutral grid extent in altitude is always less than the plasma grid (should almost always be true)
+      self%zn=[ (cfg%zmin+(real(izn, wp)-1)*cfg%dzn, izn=1,self%lzn) ]    !root calculates and distributes but this is the same for all workers - assumes max neutral grid extent in altitude is less than the plasma grid
       maxzn=maxval(self%zn)
       do iid=1,mpi_cfg%lid-1
         call mpi_send(self%lzn,1,MPI_INTEGER,iid,tag%lz,MPI_COMM_WORLD)
