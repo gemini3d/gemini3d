@@ -28,7 +28,7 @@ Owner: Geomagnetic and grid specialist. Acceptance: Independent official-calcula
 
 ## R04 - open_with_component_progress
 
-Completed components: Stable ETD correction; independent aggregate number/momentum/internal-energy production and loss ledgers; explicit standard-energy temperature-floor additions; strict per-step coverage checks. MUMPS permutation caching remains the default and can be explicitly disabled for changing conductivity matrices. Nonuniform polarization stencils, periodic directional conductances, and field-aligned current boundary flux on varying-area grids have focused regressions; these do not establish curvilinear convergence or complete conservation.
+Completed components: Stable ETD correction; independent aggregate number/momentum/internal-energy production and loss ledgers; explicit standard-energy temperature-floor additions; strict per-step coverage checks. MUMPS permutation caching remains the default and can be explicitly disabled for changing conductivity matrices. Parallel-current integration now includes background conduction, lower-bound metric scaling, and a varying-area 1/2-rank manufactured regression. Nonuniform polarization stencils, periodic directional conductances, and field-aligned current boundary flux on varying-area grids have focused regressions; these do not establish curvilinear convergence or complete conservation.
 
 Required next: Finish individual chemistry/collision channels, work and conductive boundary terms, all cleanup/kinetic/internal-energy accounting, and full coupled space/time refinement.
 
