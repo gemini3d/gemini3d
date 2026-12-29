@@ -11,6 +11,9 @@ $<TARGET_OBJECTS:grid> $<TARGET_OBJECTS:gemini3d_config>
 )
 
 if(gemini3d_glow)
+  add_library(glow_diagnostics OBJECT glow_diagnostics.f90)
+  target_link_libraries(ionization PRIVATE glow_diagnostics)
+
   # must have trailing slash in path
   if(NOT DEFINED glow_data_dir)
     message(FATAL_ERROR "[GEMINI3D] GLOW data directory variable is not defined: glow_data_dir")

@@ -1,13 +1,14 @@
 submodule (ionization) glow_mod
 
 use, intrinsic :: iso_fortran_env, only: sp=>real32
+use glow_diagnostics, only: warn_glow_diagnostics
 
 !> subroutine to allocate use-associated variables
 use cglow,only: cglow_init, &
   jmax,nbins,lmax,nmaj,nei,nex,nw,nc,nst, &
   idate,ut,glat,glong,f107a,f107,f107p,ap,ef,ec, &
   iscale,jlocal,kchem,xuvfac, &
-  sza,dip,efrac, &
+  sza,dip,efrac,ierr, &
   zz,zo,zn2,zo2,zns,znd,zno,ztn,ze,zti,zte, &
   ener,del,phitop,wave1,wave2,sflux,pespec,sespec,uflx,dflx,sion, &
   photoi,photod,phono,aglw,ecalc,zxden,zeta,zceta,eheat,vcb, &
@@ -139,6 +140,7 @@ ze(:)  = real(ns(:,7)/1e6_wp, sp)
 !! Call GLOW to calculate ionized and excited species, and airglow emission rates:
 
 call glow
+call warn_glow_diagnostics(ierr,efrac,sza,dip,idate,ut,glat,glong)
 
 ionrate(:,1) = (real(SION(1,:),wp)+real(SION(2,:),wp)*0.3_wp)*1e6_wp !O+
 ionrate(:,4) = (real(SION(2,:),wp)*0.7_wp)*1e6_wp !O2+

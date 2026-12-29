@@ -78,6 +78,13 @@ export FC=gfortran-15 CC=gcc-15 CXX=g++-15
 NCAR GLOW is optional.
 Auroral emissions use GLOW.
 
+When GLOW runs, nonzero electron-transport status, nonfinite energy
+imbalance, or an absolute energy imbalance above 0.2 is reported on standard
+error with the time and location. The imbalance is `(energy out - energy
+in) / energy in`; 0.2 is a warning threshold, not a scientific acceptance
+criterion. A warning is emitted for each affected column and GLOW call.
+Warnings do not change the computed outputs or stop a simulation.
+
 Disable GLOW by:
 
 ```sh
