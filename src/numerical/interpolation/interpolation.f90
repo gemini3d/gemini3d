@@ -8,7 +8,7 @@ implicit none (type, external)
 private
 public :: interp1, interp2, interp3
 ! The separately compiled interp2 submodule needs an externally emitted symbol.
-public :: check_axis, coverage_mask
+public :: check_axis, coverage_mask, align_longitudes
 
 interface ! interp2d.f90
   module pure function interp2_plaid(x1,x2,f,x1i,x2i)
@@ -24,6 +24,24 @@ interface ! interp2d.f90
 end interface
 
 contains
+  pure subroutine align_longitudes(axis, targets)
+    real(wp), intent(in) :: axis(:)
+    real(wp), intent(inout) :: targets(:)
+    real(wp) :: candidate
+    integer :: i
+
+    call check_axis(axis,1)
+    if (.not.all(ieee_is_finite(targets))) error stop 'longitude: nonfinite target coordinate'
+    if (size(axis)==1) return
+    ! Wider axes can represent multiple different values at an equivalent longitude.
+    if (axis(size(axis))-axis(1)>=360._wp) return
+    do i=1,size(targets)
+      if (targets(i)>=axis(1) .and. targets(i)<=axis(size(axis))) cycle
+      candidate=axis(1)+modulo(targets(i)-axis(1),360._wp)
+      if (candidate<=axis(size(axis))) targets(i)=candidate
+    enddo
+  end subroutine align_longitudes
+
   pure function coverage_mask(x,xi) result(covered)
     real(wp), intent(in) :: x(:),xi(:)
     logical :: covered(size(xi))

@@ -26,6 +26,12 @@ intel_fortran_main_linker(audit_background_efield)
 add_test(NAME audit:background_efield COMMAND audit_background_efield)
 set_tests_properties(audit:background_efield PROPERTIES LABELS "unit;audit;numerics")
 
+add_executable(audit_driver_longitude driver_longitude.f90)
+target_link_libraries(audit_driver_longitude PRIVATE gemini3d)
+intel_fortran_main_linker(audit_driver_longitude)
+add_test(NAME audit:driver_longitude COMMAND audit_driver_longitude)
+set_tests_properties(audit:driver_longitude PROPERTIES LABELS "unit;audit;physics")
+
 add_executable(audit_fieldresolved_boundary fieldresolved_boundary.f90)
 target_link_libraries(audit_fieldresolved_boundary PRIVATE gemini3d_mpi gemini3d MUMPS::MUMPS)
 intel_fortran_main_linker(audit_fieldresolved_boundary)

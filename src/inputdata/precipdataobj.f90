@@ -7,6 +7,7 @@ use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
 use phys_consts, only: wp,debug,pi
 use inputdataobj, only: inputdata
 use meshobj, only: curvmesh
+use interpolation, only: align_longitudes
 use gemini3d_config, only: gemini_cfg
 use reader, only: get_simsize2,get_grid2,get_precip
 use timeutils, only: dateinc,date_filename
@@ -207,6 +208,7 @@ contains
       end do
     end do
 
+    call align_longitudes(self%coord2,self%coord2iax23)
     self%flagcoordsi=.true.
   end subroutine set_coordsi_precip
 
