@@ -135,6 +135,10 @@ def main():
             'nonfinite_neutral_cadence': BASE+'\n&neutral_BG flagneuBG=.true., dtneuBG=NaN /\n',
             'invalid_neutral_interpolation': BASE+'\n&neutral_perturb dtneu=60, source_dir="n", interptype=2 /\n',
             'invalid_source_latitude': BASE+'\n&neutral_perturb dtneu=60, source_dir="n", sourcemlat=91 /\n',
+            'invalid_periodic_geographic_neutral': (
+                BASE.replace('flagoutput=1','flagoutput=1\nflagperiodic=1')
+                + '\n&neutral_perturb dtneu=60,dzn=2000,zmin=70000,source_dir="n",interptype=4 /\n'
+            ),
             'negative_neutral_minimum_altitude': BASE+'\n&neutral_perturb dtneu=60, dzn=2000, zmin=-1, source_dir="n" /\n',
             'nan_neutral_minimum_altitude': BASE+'\n&neutral_perturb dtneu=60, dzn=2000, zmin=NaN, source_dir="n" /\n',
         })

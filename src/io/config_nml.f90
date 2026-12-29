@@ -511,6 +511,8 @@ contains
     endif
     if (cfg%flagdneu/=0) then
       if (.not.any(cfg%interptype==[0,1,3,4,5,6])) error stop "config: unsupported neutral interpolation"
+      if (cfg%flagperiodic==1 .and. cfg%interptype==4) &
+        error stop "config: geographic 3D neutral forcing is unsupported with periodic x3"
       if (.not.all(ieee_is_finite([cfg%sourcemlat,cfg%sourcemlon,cfg%dxn,cfg%drhon,cfg%dzn,cfg%zmin]))) &
         error stop "config: nonfinite neutral geometry"
       if (abs(cfg%sourcemlat)>90) error stop "config: neutral latitude outside [-90,90]"
