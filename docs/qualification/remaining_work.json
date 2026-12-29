@@ -50,7 +50,7 @@
     "owner": "Solver engineer",
     "required_change": "Maintain the unchanged scoped contract; exact-candidate execution evidence is supplied by the issued package register.",
     "acceptance": "Missing coverage cannot become an unlabelled physical zero; tests cover target MPI layouts.",
-    "completed": "Strict efield/precip required-field schemas, axis ordering, categorical flags, positive precipitation, full input hashes, native coverage and declared MPI layouts are covered by the research profile. Longitude-equivalent targets preserve coverage, and uncovered electric-field/precipitation grids reject with explicit diagnostics unless missing spatial coverage is explicitly allowed.",
+    "completed": "Strict efield/precip required-field schemas, axis ordering, categorical flags, positive precipitation, full input hashes, native coverage and declared MPI layouts are covered by the research profile. Longitude-equivalent targets preserve coverage, uncovered electric-field/precipitation grids reject with explicit diagnostics unless missing spatial coverage is explicitly allowed, and geographic 3D neutral forcing is rejected on periodic grids.",
     "required_inputs": [
       "Exact-commit research matrix"
     ]

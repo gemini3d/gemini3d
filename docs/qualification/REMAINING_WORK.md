@@ -36,7 +36,7 @@ Owner: Numerical lead. Acceptance: Predeclared mass/species/charge/momentum/ener
 
 ## R05 - maintain_selected_profile_qualification
 
-Completed components: Strict efield/precip required-field schemas, axis ordering, categorical flags, positive precipitation, full input hashes, native coverage and declared MPI layouts are covered by the research profile. Longitude-equivalent targets preserve coverage, and uncovered electric-field/precipitation grids reject with explicit diagnostics unless missing spatial coverage is explicitly allowed.
+Completed components: Strict efield/precip required-field schemas, axis ordering, categorical flags, positive precipitation, full input hashes, native coverage and declared MPI layouts are covered by the research profile. Longitude-equivalent targets preserve coverage, uncovered electric-field/precipitation grids reject with explicit diagnostics unless missing spatial coverage is explicitly allowed, and geographic 3D neutral forcing is rejected on periodic grids.
 
 Required next: Maintain the unchanged scoped contract; exact-candidate execution evidence is supplied by the issued package register.
 
