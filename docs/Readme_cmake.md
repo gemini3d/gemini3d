@@ -78,6 +78,11 @@ export FC=gfortran-15 CC=gcc-15 CXX=g++-15
 NCAR GLOW is optional.
 Auroral emissions use GLOW.
 
+GEMINI selects GLOW `KCHEM=4`, which calculates electron density below
+200 km while calculating the ion and excited-species chemistry. Lower
+`KCHEM` modes impose different supplied-species assumptions, so changing
+the mode is a physical-model change rather than a performance-only option.
+
 When GLOW runs, nonzero electron-transport status, nonfinite energy
 imbalance, or an absolute energy imbalance above 0.2 is reported on standard
 error with the time and location. The imbalance is `(energy out - energy

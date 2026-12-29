@@ -101,6 +101,7 @@ f107 = real(xf107, sp)
 f107p = real(xf107, sp)
 f107a = real(xf107a, sp)
 ap = 5.
+! KCHEM=4 calculates electron density below 200 km; lower modes change the chemistry assumptions.
 kchem = 4.
 jlocal = 0
 
