@@ -39,6 +39,15 @@ if(Python_Interpreter_FOUND)
     set_tests_properties(audit:driver_coverage_${driver} PROPERTIES TIMEOUT 20 LABELS "unit;audit;physics")
   endforeach()
 endif()
+if(gemini3d_msis2)
+  add_executable(audit_msis21_no msis21_no.f90)
+  target_link_libraries(audit_msis21_no PRIVATE neutral_background gemini3d)
+  intel_fortran_main_linker(audit_msis21_no)
+  add_test(NAME audit:msis21_no COMMAND audit_msis21_no)
+  set_tests_properties(audit:msis21_no PROPERTIES
+    LABELS "unit;audit;physics;neutral"
+    WORKING_DIRECTORY "${PROJECT_BINARY_DIR}")
+endif()
 
 add_executable(audit_fieldresolved_boundary fieldresolved_boundary.f90)
 target_link_libraries(audit_fieldresolved_boundary PRIVATE gemini3d_mpi gemini3d MUMPS::MUMPS)

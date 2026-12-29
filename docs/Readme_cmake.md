@@ -108,6 +108,8 @@ msis_version = 21  ! MSIS version multiplied by 10 e.g. 21 is MSIS 2.1
 ```
 
 Omitting this namelist variable or specifying `msis_version=0` uses MSISE00.
+When MSIS 2.1 is selected, GEMINI uses its native nitric-oxide density
+output; MSIS 2.0 and MSISE00 retain the existing empirical NO calculation.
 
 ### HWM14
 

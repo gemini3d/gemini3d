@@ -15,6 +15,11 @@ add_library(neutral_background OBJECT neutral_background_mod.f90 atmos.f90 wind.
 $<$<NOT:$<BOOL:${gemini3d_hwm14}>>:${PROJECT_SOURCE_DIR}/src/vendor/hwm14_dummy.f90>
 $<TARGET_OBJECTS:grid>
 )
+if(gemini3d_msis2)
+  target_sources(neutral_background PRIVATE msis21_atmos.f90)
+else()
+  target_sources(neutral_background PRIVATE msis21_atmos_dummy.f90)
+endif()
 target_link_libraries(neutral_background PRIVATE gemini3d_config const reader meshobj interp mpimod grid
 timeutils
 inputdata

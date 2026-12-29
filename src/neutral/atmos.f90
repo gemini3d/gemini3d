@@ -4,6 +4,7 @@ use, intrinsic :: iso_fortran_env, only: sp => real32, stderr=>error_unit
 
 use timeutils, only : ymd2doy
 use msis_interface, only : msis_gtd7, msis_gtd8
+use msis21_atmos, only: msis21_neutral
 
 implicit none (type, external)
 
@@ -18,7 +19,7 @@ module procedure neutral_atmos
   integer :: doy
   real(wp) :: ap(7),ap3
   real(wp) :: altnow,glonnow,glatnow
-  real(wp) :: d(9),t(2)
+  real(wp) :: d(10),t(2)
     !   real(wp), dimension(1:size(alt,1),1:size(alt,2),1:size(alt,3)) :: nnow
   !    real(wp), dimension(1:size(alt,1),1:size(alt,2),1:size(alt,3)) :: altalt    !an alternate altitude variable which fixes below ground values to 1km
 
@@ -54,10 +55,7 @@ module procedure neutral_atmos
             d=d, T=t, use_meters=.true.)
         case (21)
           !! MSIS 2.1
-          call msis_gtd8(doy=doy, UTsec=UTsecd, &
-            alt_km=altnow, glat=glatnow, glon=glonnow, &
-            f107a=activ(1), f107=activ(2), ap7=ap, &
-            Dn=d, Tn=t)
+          call msis21_neutral(doy,UTsecd,altnow,glatnow,glonnow,activ,ap,d,t)
         case default
           ! Handle unsupported MSIS versions
           write(stderr, '(a, 1x, i0)') "ERROR:GEMINI3D:atmos: Unsupported MSIS version", msis_version
@@ -71,6 +69,7 @@ module procedure neutral_atmos
         atmos%nnBG(ix1,ix2,ix3,5)= d(8)    ! N
 
         atmos%TnBG(ix1,ix2,ix3)= t(2)
+        if (msis_version==21) atmos%nnBG(ix1,ix2,ix3,6)=d(10)
 
         !atmos%nnBG(ix1,ix2,ix3,6)=0.4_wp*exp(-3700/atmos%TnBG(ix1,ix2,ix3))*atmos%nnBG(ix1,ix2,ix3,3)+ &
         !        5e-7_wp*atmos%nnBG(ix1,ix2,ix3,1)   !Mitra, 1968
@@ -79,7 +78,7 @@ module procedure neutral_atmos
   end do
 
   ! compute nitric oxide
-  call NO_calc(atmos%nnBG,atmos%TnBG)
+  if (msis_version/=21) call NO_calc(atmos%nnBG,atmos%TnBG)
 
   !> if HWM selected call it similar to MSIS above, if not zero all out (default)
   !vn1base = 0; vn2base = 0; vn3base = 0
