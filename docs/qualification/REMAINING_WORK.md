@@ -44,7 +44,7 @@ Owner: Solver engineer. Acceptance: Missing coverage cannot become an unlabelled
 
 ## R06 - maintain_selected_profile_qualification
 
-Completed components: Atomic root publication plus rank-local full-step state; saved fluid/electric/interface arrays, dt/deadlines; reconstructed frozen backgrounds and immutable drivers. Native trajectory/fault matrix targets frozen bounds. Cross-midnight neutral priming is covered, and restart core records reject incomplete, alternate-layout, precision, and field-resolved slab-only records.
+Completed components: Atomic root publication plus rank-local full-step state; saved fluid/electric/interface arrays, dt/deadlines; reconstructed frozen backgrounds and immutable drivers. Native trajectory/fault matrix targets frozen bounds. Cross-midnight neutral priming is covered, restart core records reject incomplete/alternate-layout/precision/slab-only records, and null underground MPI partitions no longer trigger a global maximum-density error. 1x2 and 2x2 restart-runtime layouts pass.
 
 Required next: Maintain the unchanged scoped contract; exact-candidate execution evidence is supplied by the issued package register.
 

@@ -61,7 +61,7 @@
     "owner": "I/O engineer and numerical lead",
     "required_change": "Maintain the unchanged scoped contract; exact-candidate execution evidence is supplied by the issued package register.",
     "acceptance": "Restart trajectories meet declared budgets; field-resolved modes have full-potential checkpoints.",
-    "completed": "Atomic root publication plus rank-local full-step state; saved fluid/electric/interface arrays, dt/deadlines; reconstructed frozen backgrounds and immutable drivers. Native trajectory/fault matrix targets frozen bounds. Cross-midnight neutral priming is covered, and restart core records reject incomplete, alternate-layout, precision, and field-resolved slab-only records.",
+    "completed": "Atomic root publication plus rank-local full-step state; saved fluid/electric/interface arrays, dt/deadlines; reconstructed frozen backgrounds and immutable drivers. Native trajectory/fault matrix targets frozen bounds. Cross-midnight neutral priming is covered, restart core records reject incomplete/alternate-layout/precision/slab-only records, and null underground MPI partitions no longer trigger a global maximum-density error. 1x2 and 2x2 restart-runtime layouts pass.",
     "required_inputs": [
       "Exact-commit research matrix",
       "Supported filesystem semantics"
