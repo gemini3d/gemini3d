@@ -14,6 +14,7 @@ type(efielddata) :: field
 type(precipdata) :: precip
 integer :: mode, root, dip
 real(wp) :: targets(6),singleton(1),wide(1)
+character(24) :: coverage_case
 
 targets=[355._wp,-5._wp,5._wp,720._wp,-370._wp,350._wp]
 call align_longitudes([-10._wp,0._wp],targets)
@@ -84,6 +85,36 @@ if (precip%spatial_missing_count/=4 .or. any(precip%coverage(4)%valid)) &
   error stop 'uncovered precipitation was admitted'
 if (any(precip%data2Dax23i(:,:,1,2)/=0._wp)) error stop 'uncovered precipitation was not zero-filled'
 call precip%dissociate_pointers()
+
+call get_command_argument(1,coverage_case)
+if (trim(coverage_case)=='field-gap') then
+  field%flagrootonly=.true.; field%flagdipmesh=.false.
+  field%allow_missing_spatial=.false.
+  allocate(field%lc1,field%lc2,field%lc3)
+  field%lc1=0; field%lc2=2; field%lc3=2; field%flagdatasize=.true.
+  call field%set_sizes(0,0,1,1,1,0,0,0,x)
+  call field%init_storage()
+  call field%set_name('electric field boundary conditions')
+  field%coord2=[-10._wp,0._wp]; field%coord3=[60._wp,70._wp]
+  field%data2Dax23=1._wp
+  x%phi=20._wp*pi/180._wp; x%phiall=x%phi
+  call field%set_coordsi(cfg,x)
+  call field%spaceinterp()
+  error stop 'uncovered electric field was accepted'
+else if (trim(coverage_case)=='precip-gap') then
+  precip%allow_missing_spatial=.false.
+  allocate(precip%lc1,precip%lc2,precip%lc3)
+  precip%lc1=0; precip%lc2=2; precip%lc3=2; precip%flagdatasize=.true.
+  call precip%set_sizes(0,0,0,0,1,0,0,0,x)
+  call precip%init_storage()
+  call precip%set_name('electron precipitation')
+  precip%coord2=[-10._wp,0._wp]; precip%coord3=[60._wp,70._wp]
+  precip%data2Dax23=1._wp
+  x%phi=20._wp*pi/180._wp; x%phiall=x%phi
+  call precip%set_coordsi(cfg,x)
+  call precip%spaceinterp()
+  error stop 'uncovered precipitation was accepted'
+endif
 
 contains
 subroutine configure(driver,which)

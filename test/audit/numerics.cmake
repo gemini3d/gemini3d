@@ -31,6 +31,14 @@ target_link_libraries(audit_driver_longitude PRIVATE gemini3d)
 intel_fortran_main_linker(audit_driver_longitude)
 add_test(NAME audit:driver_longitude COMMAND audit_driver_longitude)
 set_tests_properties(audit:driver_longitude PROPERTIES LABELS "unit;audit;physics")
+if(Python_Interpreter_FOUND)
+  foreach(driver IN ITEMS field precip)
+    add_test(NAME audit:driver_coverage_${driver}
+      COMMAND ${Python_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/check_driver_coverage_failure.py
+        $<TARGET_FILE:audit_driver_longitude> ${driver}-gap)
+    set_tests_properties(audit:driver_coverage_${driver} PROPERTIES TIMEOUT 20 LABELS "unit;audit;physics")
+  endforeach()
+endif()
 
 add_executable(audit_fieldresolved_boundary fieldresolved_boundary.f90)
 target_link_libraries(audit_fieldresolved_boundary PRIVATE gemini3d_mpi gemini3d MUMPS::MUMPS)
