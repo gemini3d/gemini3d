@@ -47,13 +47,13 @@ jobs:
     - &checkout
       uses: actions/checkout@v7
 
+    - &pkg
+      uses: ./.github/actions/composite-pkg
+
     - name: Install GCC if needed (Linux)
       shell: bash
       if: ${{ runner.os == 'Linux' && matrix.gcc < 12 }}
       run: sudo apt install -y --no-install-recommends gcc-${{ matrix.gcc }} g++-${{ matrix.gcc }} gfortran-${{ matrix.gcc }}
-
-    - &pkg
-      uses: ./.github/actions/composite-pkg
 
     - &linux-build
       uses: ./.github/actions/composite-unix
