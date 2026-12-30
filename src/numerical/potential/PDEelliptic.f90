@@ -78,9 +78,9 @@ interface ! elliptic2d.f90
     real(wp), dimension(size(SigP2,1),size(SigP2,2)) :: elliptic2D_polarization
   end function elliptic2D_polarization
 
-  module function elliptic2D_polarization_periodic(srcterm,SigP,SigH,gradSigH2,gradSigH3,Cm,v2,v3,Vminx2,Vmaxx2, &
+  module function elliptic2D_polarization_periodic(srcterm,SigP2,SigP3,SigH,gradSigH2,gradSigH3,Cm,v2,v3,Vminx2,Vmaxx2, &
       Vminx3,Vmaxx3,dt,dx1,dx1i,dx2all,dx2iall,dx3all,dx3iall,Phi0,perflag,it)
-    real(wp), dimension(:,:), intent(in) :: srcterm,SigP,SigH,gradSigH2,gradSigH3,Cm,v2,v3
+    real(wp), dimension(:,:), intent(in) :: srcterm,SigP2,SigP3,SigH,gradSigH2,gradSigH3,Cm,v2,v3
     real(wp), dimension(:), intent(in) :: Vminx2,Vmaxx2
     real(wp), dimension(:), intent(in) :: Vminx3,Vmaxx3
     real(wp), intent(in) :: dt
@@ -93,7 +93,7 @@ interface ! elliptic2d.f90
     real(wp), dimension(:,:), intent(in) :: Phi0
     logical, intent(in) :: perflag
     integer, intent(in) :: it
-    real(wp), dimension(size(SigP,1),size(SigP,2)) :: elliptic2D_polarization_periodic
+    real(wp), dimension(size(SigP2,1),size(SigP2,2)) :: elliptic2D_polarization_periodic
   end function elliptic2D_polarization_periodic
 
   module function elliptic2D_cart(srcterm,sig0,sigP,Vminx1,Vmaxx1,Vminx3,Vmaxx3,&

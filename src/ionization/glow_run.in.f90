@@ -1,13 +1,14 @@
 submodule (ionization) glow_mod
 
 use, intrinsic :: iso_fortran_env, only: sp=>real32
+use glow_diagnostics, only: warn_glow_diagnostics
 
 !> subroutine to allocate use-associated variables
 use cglow,only: cglow_init, &
   jmax,nbins,lmax,nmaj,nei,nex,nw,nc,nst, &
   idate,ut,glat,glong,f107a,f107,f107p,ap,ef,ec, &
   iscale,jlocal,kchem,xuvfac, &
-  sza,dip,efrac, &
+  sza,dip,efrac,ierr, &
   zz,zo,zn2,zo2,zns,znd,zno,ztn,ze,zti,zte, &
   ener,del,phitop,wave1,wave2,sflux,pespec,sespec,uflx,dflx,sion, &
   photoi,photod,phono,aglw,ecalc,zxden,zeta,zceta,eheat,vcb, &
@@ -58,9 +59,11 @@ integer :: j
 character(:), allocatable  :: iri90_dir
 
 !! glow_data_dir assignment defines the GLOW data directory for consumption by GLOW
-glow_data_dir = "@glow_data_dir@"
+! Audit correction 2026-09-16: GLOW concatenates filenames directly.
+! Its consumers require the trailing slash even if CMake normalizes it away.
+glow_data_dir = "@glow_data_dir@/"
 
-iri90_dir = trim(glow_data_dir) // '/iri90/'
+iri90_dir = trim(glow_data_dir) // 'iri90/'
 
 
 !! Execute:  Allocate arrays in other modules (formerly in common blocks):
@@ -98,6 +101,7 @@ f107 = real(xf107, sp)
 f107p = real(xf107, sp)
 f107a = real(xf107a, sp)
 ap = 5.
+! KCHEM=4 calculates electron density below 200 km; lower modes change the chemistry assumptions.
 kchem = 4.
 jlocal = 0
 
@@ -137,6 +141,7 @@ ze(:)  = real(ns(:,7)/1e6_wp, sp)
 !! Call GLOW to calculate ionized and excited species, and airglow emission rates:
 
 call glow
+call warn_glow_diagnostics(ierr,efrac,sza,dip,idate,ut,glat,glong)
 
 ionrate(:,1) = (real(SION(1,:),wp)+real(SION(2,:),wp)*0.3_wp)*1e6_wp !O+
 ionrate(:,4) = (real(SION(2,:),wp)*0.7_wp)*1e6_wp !O2+

@@ -17,6 +17,16 @@ add_subdirectory(temporal)
 add_library(collision OBJECT collisions/collisions.f90)
 target_link_libraries(collision PRIVATE const gemini3d_config meshobj)
 
+if(gemini3d_midpoint_conduction)
+  set(midpoint_conduction_fortran ".true.")
+else()
+  set(midpoint_conduction_fortran ".false.")
+endif()
+configure_file(numerical/diffusion/diffusion_features.in.f90 diffusion_features.f90 @ONLY)
+add_library(nonlinear_diffusion OBJECT numerical/diffusion/nonlinear_diffusion.f90
+  ${CMAKE_CURRENT_BINARY_DIR}/diffusion_features.f90)
+target_link_libraries(nonlinear_diffusion PRIVATE collision const diffusion meshobj)
+
 # --- other libs
 
 add_subdirectory(neutral)
@@ -29,7 +39,7 @@ add_library(multifluid OBJECT multifluid/multifluid.f90
 $<TARGET_OBJECTS:grid>
 )
 target_link_libraries(multifluid PRIVATE
-advec calculus collision const diffusion meshobj precipdata ionization precipBCs sources timeutils gemini3d_config neutral)
+advec transport_audit calculus collision const diffusion nonlinear_diffusion meshobj precipdata ionization precipBCs sources timeutils gemini3d_config neutral)
 
 add_library(gemini_work_def OBJECT intvars/gemini_work_def.f90)
 target_link_libraries(gemini_work_def PRIVATE const inputdata neutral precipdata efielddata
@@ -52,6 +62,7 @@ $<INSTALL_INTERFACE:include>
 )
 target_link_libraries(gemini3d PUBLIC
 h5fortran::h5fortran
+LAPACK::LAPACK
 ${MPI_Fortran_LIBRARIES}
 $<$<BOOL:${gemini3d_glow}>:glow::glow>
 $<$<BOOL:${gemini3d_hwm14}>:hwm14::hwm_ifc>
@@ -70,11 +81,11 @@ RUNTIME_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}
 )
 
 set(gemini_internal_mods
-advec
+advec transport_audit
 calculus gemini3d_config
 const
 collision
-diffusion fang interp
+diffusion nonlinear_diffusion pair_exchange fang interp
 ionization
 inputdata precipdata efielddata solfluxdata
 gemini3d_sysinfo
@@ -89,7 +100,7 @@ multifluid
 PDEparabolic gbsv
 precipBCs solfluxBCs reader sanity_check errors sources temporal timeutils
 exe_frontend
-grid io
+grid io atomic_file restart_runtime
 mpimod
 autogrid
 io_nompi
@@ -102,7 +113,7 @@ advec_mpi
 calculus gemini3d_config
 const
 collision
-diffusion fang interp
+diffusion nonlinear_diffusion pair_exchange fang interp
 ionization
 ionization_mpi
 inputdata precipdata efielddata solfluxdata
@@ -123,6 +134,11 @@ PDEelliptic potential mumps_interface
 mpimod
 autogrid
 )
+
+if(gemini3d_glow)
+  list(APPEND gemini_internal_mods glow_diagnostics)
+  list(APPEND gemini_mpi_internal_mods glow_diagnostics)
+endif()
 
 # --- Gemini.bin minimal main Fortran program
 add_executable(gemini.bin ${PROJECT_SOURCE_DIR}/app/main.f90)

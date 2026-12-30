@@ -8,6 +8,7 @@ use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
 use phys_consts, only: wp,debug,pi,Re
 use inputdataobj, only: inputdata
 use meshobj, only: curvmesh
+use interpolation, only: align_longitudes
 use gemini3d_config, only: gemini_cfg
 use reader, only: get_simsize2,get_grid2,get_efield
 !! note that only root uses this data object since this concerns the potential solver
@@ -401,6 +402,11 @@ contains
       end if
 
     end if
+
+    if (.not.self%flagnointerp) then
+      call align_longitudes(self%coord2,self%coord2iax23)
+      call align_longitudes(self%coord2,self%coord2iax2)
+    endif
 
     !! mark coordinates as set
     self%flagcoordsi=.true.

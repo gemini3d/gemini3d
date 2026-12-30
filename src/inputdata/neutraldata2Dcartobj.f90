@@ -209,7 +209,7 @@ contains
     self%horzn=[ ((real(ihorzn, wp)-1)*dhorzn, ihorzn=1,self%lhorzn) ]
     meanhorzn=sum(self%horzn,1)/size(self%horzn,1)
     self%horzn=self%horzn-meanhorzn     !the neutral grid should be centered on zero for a cartesian interpolation
-    self%zn=[ ((real(izn, wp)-1)*cfg%dzn, izn=1,self%lzn) ]
+    self%zn=[ (cfg%zmin+(real(izn, wp)-1)*cfg%dzn, izn=1,self%lzn) ]
     print *, 'Creating neutral grid with y,z extent:',minval(self%yn),maxval(self%yn),minval(self%zn),maxval(self%zn)
 
     self%flagdatasize=.true.
