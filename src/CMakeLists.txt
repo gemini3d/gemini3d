@@ -135,6 +135,11 @@ mpimod
 autogrid
 )
 
+if(gemini3d_glow)
+  list(APPEND gemini_internal_mods glow_diagnostics)
+  list(APPEND gemini_mpi_internal_mods glow_diagnostics)
+endif()
+
 # --- Gemini.bin minimal main Fortran program
 add_executable(gemini.bin ${PROJECT_SOURCE_DIR}/app/main.f90)
 set_target_properties(gemini.bin PROPERTIES

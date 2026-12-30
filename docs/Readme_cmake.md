@@ -78,6 +78,18 @@ export FC=gfortran-15 CC=gcc-15 CXX=g++-15
 NCAR GLOW is optional.
 Auroral emissions use GLOW.
 
+GEMINI selects GLOW `KCHEM=4`, which calculates electron density below
+200 km while calculating the ion and excited-species chemistry. Lower
+`KCHEM` modes impose different supplied-species assumptions, so changing
+the mode is a physical-model change rather than a performance-only option.
+
+When GLOW runs, nonzero electron-transport status, nonfinite energy
+imbalance, or an absolute energy imbalance above 0.2 is reported on standard
+error with the time and location. The imbalance is `(energy out - energy
+in) / energy in`; 0.2 is a warning threshold, not a scientific acceptance
+criterion. A warning is emitted for each affected column and GLOW call.
+Warnings do not change the computed outputs or stop a simulation.
+
 Disable GLOW by:
 
 ```sh
@@ -96,6 +108,8 @@ msis_version = 21  ! MSIS version multiplied by 10 e.g. 21 is MSIS 2.1
 ```
 
 Omitting this namelist variable or specifying `msis_version=0` uses MSISE00.
+When MSIS 2.1 is selected, GEMINI uses its native nitric-oxide density
+output; MSIS 2.0 and MSISE00 retain the existing empirical NO calculation.
 
 ### HWM14
 

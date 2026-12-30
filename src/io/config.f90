@@ -18,6 +18,7 @@ type :: gemini_cfg
   integer :: potsolve=1,flagperiodic=0,flagoutput=1
   logical :: nooutput = .false.
   logical :: dryrun = .false.
+  logical :: mumps_recompute = .false.
   ! Missing spatial coverage is an error unless explicitly allowed and flagged.
   logical :: allow_missing_spatial = .false.
 
@@ -33,7 +34,7 @@ type :: gemini_cfg
   integer :: interptype = 0                       ! assumptions to be used when interpolating neutrals:  0-cartesian 2D, 1-axisymmetric 2D, 3 - cartesian 3D
   real(wp) :: sourcemlat = 0,sourcemlon = 0         ! source latitude and longitude
   real(wp) :: dtneu = 0                           ! time step between neutral inputs
-  real(wp) :: dxn = 0,drhon = 0,dzn = 0               ! dx,dy (or drho),dz for neutral inputs
+  real(wp) :: dxn = 0,drhon = 0,dzn = 0,zmin = 0        ! dx,dy (or drho),dz, and lower altitude for neutral inputs
 
   !> preciptiation file inputs
   integer :: flagprecfile=0                       ! whether or not we have precipitation input from a file

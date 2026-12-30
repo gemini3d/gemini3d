@@ -144,7 +144,7 @@ contains
 
     !! by default the code uses 300km altitude as a reference location, using the center x2,x3 point
     !! These are the coordinates for inputs varying along axes 2,3
-    ix1ref = minloc(abs(x%r(:,ix2ref,ix3ref) - Re - 300e3_wp), dim=1)
+    ix1ref = minloc(abs(x%r(:,ix2ref,ix3ref) - Re - 300e3_wp), dim=1) + lbound(x%r,1) - 1
 
     !! scale electric fields at some reference point into the full grid
     do ix3=1,lx3

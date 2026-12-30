@@ -35,7 +35,7 @@ private
 public :: electrodynamics, halo_pot, potential_sourceterms, pot2perpfield, velocities, get_BGEfields, &
             acc_perpconductioncurrents,acc_perpwindcurrents,acc_perpgravcurrents,acc_pressurecurrents, &
             parallel_currents,polarization_currents,BGfields_boundaries_root,BGfields_boundaries_worker, &
-            acc_perpBGconductioncurrents, validate_capacitance_mode
+            acc_perpBGconductioncurrents, validate_capacitance_mode, validate_fieldresolved_boundary
 
 !! overloading to deal with vestigial cartesian->curvilinear code
 interface electrodynamics
@@ -154,7 +154,8 @@ contains
     ! slab-sized background variables
     real(wp), dimension(1:lx1,1:lx2,1:lx3) :: E02src,E03src
 
-    ! Reject combinations whose potential equations do not include capacitance.
+    ! Validate on every rank before the root/worker communication diverges.
+    call validate_fieldresolved_boundary(cfg,x,flagdirich)
     call validate_capacitance_mode(cfg,x,flagdirich)
 
     !> update conductivities and mobilities
@@ -559,7 +560,7 @@ contains
     real(wp), dimension(-1:,-1:,-1:), intent(inout) :: J2, J3
 
     J2(1:lx1,1:lx2,1:lx3)=J2(1:lx1,1:lx2,1:lx3)+sigPgrav*g2-sigHgrav*g3
-    J3(1:lx1,1:lx2,1:lx3)=J2(1:lx1,1:lx2,1:lx3)+sigHgrav*g2+sigPgrav*g3
+    J3(1:lx1,1:lx2,1:lx3)=J3(1:lx1,1:lx2,1:lx3)+sigHgrav*g2+sigPgrav*g3
   end subroutine acc_perpgravcurrents
 
 
@@ -642,7 +643,7 @@ contains
               J1(1:lx1,1:lx2,1:lx3)=integral3D1_curv_alt(divJperp,x,1,lx1)    !int divperp of BG current, go from maxval(x1) to location of interest
               do ix1=1,lx1
                 J1(ix1,1:lx2,1:lx3)= 1/x%h2(ix1,1:lx2,1:lx3)/x%h3(ix1,1:lx2,1:lx3)* &
-                                 (x%h2(1,1:lx2,1:lx3)*x%h3(1,1:lx2,1:lx3)*Vmaxx1slab+J1(ix1,1:lx2,1:lx3))
+                                 (x%h2(lx1,1:lx2,1:lx3)*x%h3(lx1,1:lx2,1:lx3)*Vmaxx1slab+J1(ix1,1:lx2,1:lx3))
               end do
             else
     !          if (debug) print *, 'Source in southern hemisphere...'
@@ -669,7 +670,7 @@ contains
             !! int divperp of BG current, go from maxval(x1) to location of interest
             do ix1=1,lx1
               J1(ix1,1:lx2,1:lx3)= 1/x%h2(ix1,1:lx2,1:lx3)/x%h3(ix1,1:lx2,1:lx3)* &
-                               (x%h2(1,1:lx2,1:lx3)*x%h3(1,1:lx2,1:lx3)*Vmaxx1slab+J1(ix1,1:lx2,1:lx3))
+                               (x%h2(lx1,1:lx2,1:lx3)*x%h3(lx1,1:lx2,1:lx3)*Vmaxx1slab+J1(ix1,1:lx2,1:lx3))
             end do
 
           end if
@@ -705,6 +706,17 @@ contains
     end if
   end subroutine parallel_currents
 
+
+  subroutine validate_fieldresolved_boundary(cfg,x,flagdirich)
+    type(gemini_cfg), intent(in) :: cfg
+    class(curvmesh), intent(in) :: x
+    integer, intent(in) :: flagdirich
+
+    if (cfg%potsolve==3 .and. x%lx2all>1 .and. x%lx3all>1) then
+      if (flagdirich/=0 .and. flagdirich/=1) &
+        error stop '3D field-resolved potential: unsupported boundary mode'
+    end if
+  end subroutine validate_fieldresolved_boundary
 
   subroutine validate_capacitance_mode(cfg,x,flagdirich)
     type(gemini_cfg), intent(in) :: cfg

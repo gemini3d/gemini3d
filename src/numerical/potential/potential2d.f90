@@ -113,7 +113,7 @@ contains
     !!
     !! THIS FUNCTION WORKS ON A PERIODIC MESH BY USING A CIRCULANT MATRIX
 
-    real(wp), dimension(1:size(SigP,1),1:size(SigP,2)) :: gradSigH2,gradSigH3
+    real(wp), dimension(1:size(SigP2,1),1:size(SigP2,2)) :: gradSigH2,gradSigH3
     integer :: lx2,lx3
 
     lx2=x%lx2all    !use full grid sizes
@@ -124,7 +124,7 @@ contains
     gradSigH3=grad2D3_curv_periodic(SigH,x,1,lx3)    !circular difference
 
 
-    potential2D_polarization_periodic=elliptic2D_polarization_periodic(srcterm,SigP,SigH,gradSigH2,gradSigH3, &
+    potential2D_polarization_periodic=elliptic2D_polarization_periodic(srcterm,SigP2,SigP3,SigH,gradSigH2,gradSigH3, &
                               Cm,v2,v3,Vminx2,Vmaxx2,Vminx3,Vmaxx3,dt,x%dx1,x%dx1i,x%dx2all,x%dx2iall,x%dx3all, &
                               x%dx3iall,Phi0,perflag,it)
   end procedure potential2D_polarization_periodic

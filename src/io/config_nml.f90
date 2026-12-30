@@ -29,10 +29,11 @@ contains
     real(wp) :: tcfl
     real(wp) :: Teinf
     integer :: potsolve, flagperiodic=0, flagoutput, flagcap=0, flag_fang, flagdneu
+    logical :: mumps_recompute=.false.
     integer :: interptype
     real(wp) :: sourcemlat,sourcemlon
     real(wp) :: dtneu
-    real(wp) :: dxn=0.0,drhon=0.0,dzn=0.0
+    real(wp) :: dxn=0.0,drhon=0.0,dzn=0.0,zmin=0.0
     real(wp) :: dtprec=0
     character(1000) :: indat_size, indat_grid, indat_file, source_dir, prec_dir, E0_dir, solfluxdir, neutralBGdir
     character(4) :: file_format=""  !< need to initialize blank or random invisible fouls len_trim>0
@@ -85,8 +86,8 @@ contains
 
     namelist /base/ ymd, UTsec0, tdur, dtout, activ, tcfl, Teinf
     namelist /files/ file_format, indat_size, indat_grid, indat_file
-    namelist /flags/ potsolve, flagperiodic, flagoutput
-    namelist /neutral_perturb/ flagdneu, interptype, sourcemlat, sourcemlon, dtneu, dxn, drhon, dzn, source_dir
+    namelist /flags/ potsolve, flagperiodic, flagoutput, mumps_recompute
+    namelist /neutral_perturb/ flagdneu, interptype, sourcemlat, sourcemlon, dtneu, dxn, drhon, dzn, zmin, source_dir
     namelist /precip/ dtprec, prec_dir
     namelist /efield/ dtE0, E0_dir
     namelist /fang/ flag_fang
@@ -119,7 +120,8 @@ contains
     ! Initialize on every read: declaration initializers have SAVE semantics.
     ymd=0; UTsec0=-1; tdur=-1; dtout=-1; activ=-1; tcfl=-1; Teinf=-1
     potsolve=-1; flagperiodic=0; flagoutput=-1; flagcap=0; flag_fang=2008; flagdneu=1
-    interptype=0; sourcemlat=0; sourcemlon=0; dtneu=0; dxn=0; drhon=0; dzn=0
+    mumps_recompute=.false.
+    interptype=0; sourcemlat=0; sourcemlon=0; dtneu=0; dxn=0; drhon=0; dzn=0; zmin=0
     dtprec=0; dtE0=0; dtglow=0; dtglowout=0; dtsolflux=0; dtneuBGfile=0
     indat_size=""; indat_grid=""; indat_file=""; file_format=""
     source_dir=""; prec_dir=""; E0_dir=""; solfluxdir=""; neutralBGdir=""
@@ -163,6 +165,7 @@ contains
     cfg%potsolve = potsolve
     cfg%flagperiodic = flagperiodic
     cfg%flagoutput = flagoutput
+    cfg%mumps_recompute = mumps_recompute
 
     rewind(u)
     read(u, nml=files, iostat=i)
@@ -200,6 +203,7 @@ contains
       cfg%dtneu = dtneu
       cfg%drhon = drhon
       cfg%dzn = dzn
+      cfg%zmin = zmin
       cfg%dxn = dxn
     else
       cfg%flagdneu = 0
@@ -498,12 +502,6 @@ contains
     if (cfg%magcap<0 .or. cfg%PhiWBG<0 .or. cfg%W0BG<=0) error stop "config: invalid background/capacitance"
     if (cfg%diff_num_flux<0 .or. cfg%diff_num_flux>4) error stop "config: unsupported spectral distribution"
     if (cfg%kappa<=2 .or. cfg%bimax_frac<=0 .or. cfg%W0_char<=0) error stop "config: invalid Fang parameters"
-    if (cfg%flagdneu/=0) then
-      if (.not.any(cfg%interptype==[0,1,3,4,5,6])) error stop "config: unsupported neutral interpolation"
-      if (.not.all(ieee_is_finite([cfg%sourcemlat,cfg%sourcemlon,cfg%dxn,cfg%drhon,cfg%dzn]))) &
-        error stop "config: nonfinite neutral geometry"
-      if (abs(cfg%sourcemlat)>90) error stop "config: neutral latitude outside [-90,90]"
-    endif
     if (cfg%flagprecfile/=0) call positive_cadence(cfg%dtprec, "dtprec")
     if (cfg%flagE0file/=0) call positive_cadence(cfg%dtE0, "dtE0")
     if (cfg%flagdneu/=0) call positive_cadence(cfg%dtneu, "dtneu")
@@ -513,6 +511,16 @@ contains
     if (cfg%flagglow/=0) then
       call positive_cadence(cfg%dtglow, "dtglow")
       call positive_cadence(cfg%dtglowout, "dtglowout")
+    endif
+    if (cfg%flagdneu/=0) then
+      if (.not.any(cfg%interptype==[0,1,3,4,5,6])) error stop "config: unsupported neutral interpolation"
+      if (cfg%flagperiodic==1 .and. cfg%interptype==4) &
+        error stop "config: geographic 3D neutral forcing is unsupported with periodic x3"
+      if (.not.all(ieee_is_finite([cfg%sourcemlat,cfg%sourcemlon,cfg%dxn,cfg%drhon,cfg%dzn,cfg%zmin]))) &
+        error stop "config: nonfinite neutral geometry"
+      if (abs(cfg%sourcemlat)>90) error stop "config: neutral latitude outside [-90,90]"
+      if (cfg%zmin<0) error stop "config: neutral minimum altitude must be nonnegative"
+      if (cfg%dzn<=0) error stop "config: neutral vertical spacing must be positive"
     endif
     if (.not.all(ieee_is_finite([mindens,mindensnull,mindensdiv]))) &
       error stop "config: density floors must be finite"

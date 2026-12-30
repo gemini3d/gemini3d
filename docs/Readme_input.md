@@ -43,6 +43,7 @@ Teinf = 1500.0                ! Teinf:  exospheric electron temperature
 potsolve = 1                  ! solve electrodynamics:   0 - disturbance solve off; 1 - field-integrated electrostatic; 3 - field-resolved electrostatic; 2 - unsupported
 flagperiodic = 0              ! whether to consider the x3 dimension periodic:  0 - no; nonzero - yes; 1 - yes and force periodicity in glat/glon across x3 (good for instability simulations needed a uniform background neutral atmosphere and SZA)
 flagoutput = 1                ! what information to put in output files:  1 - all state variables; 2 - averaged plasma parameters; 3 - electron density only
+mumps_recompute = .false.      ! false - reuse MUMPS permutation after first factorization; true - recompute ordering for changing conductance matrices
 /
 
 ! Inputs file locations and format
@@ -454,10 +455,10 @@ The ```inputs/Efield/simsize.h5``` file contains these scalar variables:
 "llon"        ! number of longitude cells
 ```
 
-The inputs/precip/simgrid.h5 file contains these vector variables:
+The inputs/Efield/simgrid.h5 file contains these vector variables:
 
 ```
-"mlon"        ! (llon) magnetic longitude, units of degrees (0, 360)
+"mlon"        ! (llon) magnetic longitude, degrees, strictly increasing
 "mlat".       ! (llat) magnetic latitude, units of degrees  (-90, 90)
 ```
 
@@ -491,7 +492,7 @@ The inputs/precip/simsize.h5 file contains these scalar variables:
 The inputs/precip/simgrid.h5 file contains these vector variables:
 
 ```
-"mlon"        ! (llon) magnetic longitude, units of degrees (0, 360)
+"mlon"        ! (llon) magnetic longitude, degrees, strictly increasing
 "mlat"        ! (llat) magnetic latitude, units of degrees  (-90, 90)
 ```
 
@@ -506,6 +507,14 @@ Each frame precipitation input file has variables:
 
 The number of cells in the precipitation files is in general different than the number of simulation cells.
 The Fortran code interpolates the precipitation data in space and time.
+
+For electric-field and precipitation inputs, a strictly increasing magnetic
+longitude axis spanning less than 360 degrees can use either longitude
+convention, or an unwrapped interval such as 350 to 370 degrees. Target
+longitudes are shifted by whole turns only when an equivalent point lies on
+the input axis. This does not fill a missing seam or extrapolate uncovered
+locations. Axes spanning 360 degrees or more are not shifted, because
+equivalent endpoints or repeated turns can have different data.
 
 <a name="initial_conditions"></a>
 ## 5. Initial conditions

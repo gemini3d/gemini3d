@@ -20,7 +20,7 @@ def main():
             "dtglowout": BASE + f"\n&glow dtglow=1,dtglowout={cadence} /\n",
             "dtprec": BASE + f"\n&precip dtprec={cadence},prec_dir='p' /\n",
             "dtE0": BASE + f"\n&efield dtE0={cadence},E0_dir='e' /\n",
-            "dtneu": BASE + f"\n&neutral_perturb dtneu={cadence},source_dir='n' /\n",
+            "dtneu": BASE + f"\n&neutral_perturb dtneu={cadence},dzn=2000,zmin=70000,source_dir='n' /\n",
             "dtsolflux": BASE + f"\n&solflux dtsolflux={cadence},solfluxdir='s' /\n",
             "dtneuBGfile": BASE + f"\n&neutralBG_file dtneuBGfile={cadence},neutralBGdir='n' /\n",
         }

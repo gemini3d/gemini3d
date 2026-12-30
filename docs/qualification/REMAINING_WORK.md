@@ -4,7 +4,7 @@ This file records program obligations and component progress. The issued package
 
 ## R01 - open_with_component_progress
 
-Completed components: Nine original native reference cases preserved; stable ETD analytic probes and review notes added.
+Completed components: Nine original native reference cases preserved; stable ETD analytic probes and review notes added. Focused regressions cover gravity-current accumulation, lower-bound gradients, ghosted background-field mapping, field-resolved voltage/current boundaries, GLOW transport/energy warnings, equivalent driver longitudes, native MSIS 2.1 NO, and configurable neutral-input minimum altitude. The unsupported 3D all-Neumann boundary mode is rejected on every MPI rank before the solver communication begins.
 
 Required next: Maintainer reviews both the case-specific ESF floor and stable ETD correction; approval must identify the actual branch.
 
@@ -28,7 +28,7 @@ Owner: Geomagnetic and grid specialist. Acceptance: Independent official-calcula
 
 ## R04 - open_with_component_progress
 
-Completed components: Stable ETD correction; independent aggregate number/momentum/internal-energy production and loss ledgers; explicit standard-energy temperature-floor additions; strict per-step coverage checks.
+Completed components: Stable ETD correction; independent aggregate number/momentum/internal-energy production and loss ledgers; explicit standard-energy temperature-floor additions; strict per-step coverage checks. MUMPS permutation caching remains the default and can be explicitly disabled for changing conductivity matrices. Parallel-current integration now includes background conduction, lower-bound metric scaling, and a varying-area 1/2-rank manufactured regression. Nonuniform polarization stencils, periodic directional conductances, and field-aligned current boundary flux on varying-area grids have focused regressions; these do not establish curvilinear convergence or complete conservation.
 
 Required next: Finish individual chemistry/collision channels, work and conductive boundary terms, all cleanup/kinetic/internal-energy accounting, and full coupled space/time refinement.
 
@@ -36,7 +36,7 @@ Owner: Numerical lead. Acceptance: Predeclared mass/species/charge/momentum/ener
 
 ## R05 - maintain_selected_profile_qualification
 
-Completed components: Strict efield/precip required-field schemas, axis ordering, categorical flags, positive precipitation, full input hashes, native coverage and declared MPI layouts are covered by the research profile.
+Completed components: Strict efield/precip required-field schemas, axis ordering, categorical flags, positive precipitation, full input hashes, native coverage and declared MPI layouts are covered by the research profile. Longitude-equivalent targets preserve coverage, uncovered electric-field/precipitation grids reject with explicit diagnostics unless missing spatial coverage is explicitly allowed, and geographic 3D neutral forcing is rejected on periodic grids.
 
 Required next: Maintain the unchanged scoped contract; exact-candidate execution evidence is supplied by the issued package register.
 
@@ -44,7 +44,7 @@ Owner: Solver engineer. Acceptance: Missing coverage cannot become an unlabelled
 
 ## R06 - maintain_selected_profile_qualification
 
-Completed components: Atomic root publication plus rank-local full-step state; saved fluid/electric/interface arrays, dt/deadlines; reconstructed frozen backgrounds and immutable drivers. Native trajectory/fault matrix targets frozen bounds.
+Completed components: Atomic root publication plus rank-local full-step state; saved fluid/electric/interface arrays, dt/deadlines; reconstructed frozen backgrounds and immutable drivers. Native trajectory/fault matrix targets frozen bounds. Cross-midnight neutral priming is covered, restart core records reject incomplete/alternate-layout/precision/slab-only records, and null underground MPI partitions no longer trigger a global maximum-density error. 1x2 and 2x2 restart-runtime layouts pass.
 
 Required next: Maintain the unchanged scoped contract; exact-candidate execution evidence is supplied by the issued package register.
 
@@ -132,7 +132,7 @@ Owner: Coupling specialist. Acceptance: Manufactured exchange, conservation and 
 
 ## R17 - open_with_component_progress
 
-Completed components: Exact-restart admission now rejects alternate-energy and density/potential-only executables before work. Existing mode regression evidence retained.
+Completed components: Exact-restart admission now rejects alternate-energy and density/potential-only executables before work. Existing mode regression evidence retained. Neutral perturbation inputs now expose and validate a configurable minimum altitude across 2D Cartesian, 2D axisymmetric, and 3D MPI grids.
 
 Required next: Supply independent optional-mode references including HWM14 full simulations, then qualify each newly admitted geometry/BC, non-GNU compiler and multi-node layout.
 

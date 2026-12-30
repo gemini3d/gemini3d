@@ -952,7 +952,7 @@ contains
         -Cm(ix2-1,ix3)*v2(ix2-1,ix3)/( (dx2all(ix2)+dx2all(ix2+1))*(dx2all(ix2)*dx2iall(ix2-1)) )
         M(ient)=M(ient)+coeff    !d/dx2( Cm*v2*d^2/dx2^2(Phi) ) term
 
-        coeff=Cm(ix2,ix3+1)*v3(ix2,ix3+1)/( (dx3all(ix3)+dx3all(ix3+1))*(dx3all(ix3+1)*dx3all(ix3+1)) ) &
+        coeff=Cm(ix2,ix3+1)*v3(ix2,ix3+1)/( (dx3all(ix3)+dx3all(ix3+1))*(dx3all(ix3+1)*dx3iall(ix3+1)) ) &
         -Cm(ix2,ix3-1)*v3(ix2,ix3-1)/( (dx3all(ix3)+dx3all(ix3+1))*(dx3all(ix3)*dx3iall(ix3-1)) )
         M(ient)=M(ient)+coeff    !d/dx3( Cm*v3*d^2/dx3^2(Phi) ) term
 
@@ -1191,16 +1191,16 @@ contains
     !-------THIS FUNCTION WORKS ON A PERIODIC MESH BY USING A CIRCULANT MATRIX
     !-------The equation solved by this subroutine is:
     !-------
-    !-------  d/dx2(A dV/dx2) + d/dx3(A dV/dx3) + B dV/dx2 + C dV/x3 + ...
+    !-------  d/dx2(A2 dV/dx2) + d/dx3(A3 dV/dx3) + B dV/dx2 + C dV/x3 + ...
     !-------  d/dx2(D d/dt(dV/dx2)) + d/dx3(D d/dt(dV/dx3)) + ...
     !-------  d/dx2( D*v2 d^V/dx2^2 + D*v3*d^2V/dx3/dx2 ) + ...
     !-------  d/dx3( D*v2 d^2V/dx2/dx3 + D*v3 d^2V/dx3^2 ) = srcterm
     !------------------------------------------------------------
 
-    real(wp), dimension(1:size(SigP,1),1:size(SigP,2)) :: SigPh2
-    real(wp), dimension(1:size(SigP,1),1:size(SigP,2)) :: SigPh3
-    real(wp), dimension(1:size(SigP,1),1:size(SigP,2)) :: Cmh2
-    real(wp), dimension(1:size(SigP,1),1:size(SigP,2)) :: Cmh3
+    real(wp), dimension(1:size(SigP2,1),1:size(SigP2,2)) :: SigPh2
+    real(wp), dimension(1:size(SigP2,1),1:size(SigP2,2)) :: SigPh3
+    real(wp), dimension(1:size(SigP2,1),1:size(SigP2,2)) :: Cmh2
+    real(wp), dimension(1:size(SigP2,1),1:size(SigP2,2)) :: Cmh3
 
     real(wp) :: coeff    !coefficient for calculating polarization terms
     integer :: ix2,ix3,lx2,lx3    !this overwrites the values stored in the grid module, which is fine, but perhaps redundant
@@ -1214,13 +1214,13 @@ contains
 
     integer :: lcount,ix2tmp,ix3tmp
 
-    real(wp), dimension(size(SigP,1),size(SigP,2)) :: tmpresults
+    real(wp), dimension(size(SigP2,1),size(SigP2,2)) :: tmpresults
 
 
     !ONLY ROOT NEEDS TO ASSEMBLE THE MATRIX
     !if (myid==0) then
-    lx2=size(SigP,1)    !these are full-grid sizes since grid module globals are not in scope
-    lx3=size(SigP,2)
+    lx2=size(SigP2,1)    !these are full-grid sizes since grid module globals are not in scope
+    lx3=size(SigP2,2)
     lPhi=lx2*lx3
     !      lent=5*(lx2-2)*(lx3-2)+2*lx2+2*(lx3-2)
     !! static model
@@ -1245,9 +1245,9 @@ contains
 
     !NOTE THAT THESE NEED TO BE PERIODIC IN X3
     SigPh2(1,:)= 0
-    SigPh2(2:lx2,:)=0.5_wp*(SigP(1:lx2-1,:)+SigP(2:lx2,:))
-    SigPh3(:,1)=0.5_wp*(SigP(:,lx3)+SigP(:,1))    !needs to be left interface value so average of first and last grid point
-    SigPh3(:,2:lx3)=0.5_wp*(SigP(:,1:lx3-1)+SigP(:,2:lx3))
+    SigPh2(2:lx2,:)=0.5_wp*(SigP2(1:lx2-1,:)+SigP2(2:lx2,:))
+    SigPh3(:,1)=0.5_wp*(SigP3(:,lx3)+SigP3(:,1))    !needs to be left interface value so average of first and last grid point
+    SigPh3(:,2:lx3)=0.5_wp*(SigP3(:,1:lx3-1)+SigP3(:,2:lx3))
     Cmh2(1,:)= 0
     Cmh2(2:lx2,:)=0.5_wp*(Cm(1:lx2-1,:)+Cm(2:lx2,:))
     Cmh3(:,1)=0.5_wp*(Cm(:,lx3)+Cm(:,1))
@@ -1461,7 +1461,7 @@ contains
         M(ient)=M(ient)+coeff    !d/dx2( Cm*v2*d^2/dx2^2(Phi) ) term
 
         coeff=Cm(ix2,mod(ix3+1-1,lx3)+1)*v3(ix2,mod(ix3+1-1,lx3)+1)/ &
-        ( (dx3all(ix3)+dx3all(ix3+1))*(dx3all(ix3+1)*dx3all(ix3+1)) ) &
+        ( (dx3all(ix3)+dx3all(ix3+1))*(dx3all(ix3+1)*dx3iall(mod(ix3+1-1,lx3)+1)) ) &
         -Cm(ix2,mod(ix3-1-1+lx3,lx3)+1)*v3(ix2,mod(ix3-1-1+lx3,lx3)+1)/ &
         ( (dx3all(ix3)+dx3all(ix3+1))*(dx3all(ix3)*dx3iall(mod(ix3-1-1+lx3,lx3)+1)) )
         M(ient)=M(ient)+coeff    !d/dx3( Cm*v3*d^2/dx3^2(Phi) ) term
